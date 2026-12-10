@@ -143,7 +143,7 @@ li{margin:4px 0}
   <li>컴퓨터는 각자 <b>성격이 다릅니다</b>. 누가 허세를 잘 부리는지, 누가 신중한지는 직접 읽어 보세요.</li>
   <li><b>읽는 법</b>: 공개 카드로 상대가 만들 수 있는 조합(페어, 플러시, 스트레이트)과 만들 수 없는 조합을 따져 보세요. 같은 숫자 4장이 이미 보이면 그 숫자의 트리플은 불가능합니다. 컴퓨터도 내 공개 카드와 베팅을 보고 같은 방식으로 나를 읽습니다.</li>
   <li>화면 아래 <b>공개 카드 현황</b>을 펼치면 내가 본 카드(내 카드, 공개 카드, 내가 버린 카드)가 흐리게 표시됩니다. 흐리지 않은 카드가 상대 손에 있을 수 있는 카드입니다.</li>
-  <li>베팅은 보스부터 시계 방향으로 돕니다. 레이즈는 한 라운드에 3번까지이고, 베팅 한도는 칩이 가장 적은 사람 기준입니다.</li>
+  <li>베팅은 보스부터 시계 방향으로 돕니다. 레이즈는 한 라운드에 3번까지입니다. 올인한 사람이 있어도 나머지는 계속 베팅하고, 판돈은 올인한 금액만큼씩 나뉩니다(사이드 팟). 더 베팅할 사람이 없으면 남은 카드를 차례로 공개합니다.</li>
   <li>끝까지 남은 사람 중 가장 높은 족보가 판돈을 가져가고, 비기면 나눕니다. 칩이 10 미만이 되면 탈락합니다.</li>
  </ul></div>
  <h2>키보드 조작</h2>
@@ -156,10 +156,10 @@ li{margin:4px 0}
  <h2>난이도</h2>
  <div class="card-box">
  <ul>
-  <li><b>쉬움</b> 교환과 베팅이 서툴고 허세를 부리지 않습니다. 센 패에서만 베팅하므로 베팅으로 패를 읽기 쉽고, 큰 베팅에는 약한 패를 자주 접습니다.</li>
-  <li><b>보통</b> 페어와 플러시 가능성을 보며 교환합니다. 큰 베팅에는 약한 패를 접고, 가끔 작은 허세를 부립니다.</li>
-  <li><b>어려움</b> 스트레이트·플러시 가능성까지 따져 교환합니다. 내 베팅이 아주 크면 강한 패로 읽고 물러나며, 센 패를 숨기는 슬로우 플레이와 허세를 섞습니다.</li>
-  <li><b>매우어려움</b> 내가 몇 장을 교환했는지, 어떻게 베팅했는지, 공개 카드로 만들 수 있는 조합과 없는 조합까지 읽습니다. 내 허세가 자주 들켰다면 더 잘 콜하고, 베팅 크기를 섞어 속이며, 나쁜 패로도 크게 베팅합니다. 센 패라고 항상 크게 베팅하지는 않습니다.</li>
+  <li><b>쉬움</b> 교환이 정확하고 기본기가 탄탄합니다. 센 패에서는 크게, 약한 패에서는 접거나 작게 베팅하고 가끔 허세를 부립니다. 내 베팅이 아주 크면 약한 패를 접기도 합니다.</li>
+  <li><b>보통</b> 내가 몇 장을 교환했는지, 어떻게 베팅했는지, 공개 카드로 만들 수 있는 조합을 읽습니다. 허세와 크기 변화를 섞고, 내 허세가 자주 들켰다면 더 잘 콜합니다.</li>
+  <li><b>어려움</b> 남은 카드를 수백 번 가상으로 뽑아 <b>이길 확률</b>을 계산합니다. 그 확률과 판돈 대비 베팅 비율(팟 오즈)로 콜·폴드·레이즈를 정하고, 내 신호에 맞춰 상대 패의 범위를 좁힙니다.</li>
+  <li><b>매우어려움</b> 어려움보다 더 많이 계산하고, 내가 베팅에 얼마나 자주 접는지를 학습해 허세 빈도를 조절합니다. 센 패를 숨기는 슬로우 플레이, 허세 레이즈, 판돈 비율에 맞춘 베팅 크기 변주를 구사합니다. 센 패라고 항상 크게 베팅하지 않고, 약한 패로도 크게 베팅합니다.</li>
  </ul>
  </div>
  <h2>족보와 보너스 점수</h2>
@@ -178,7 +178,7 @@ li{margin:4px 0}
 const SU=['♠','♥','♦','♣'],RL={11:'J',12:'Q',13:'K',14:'A'};
 const NM=['하이카드','원페어','투페어','트리플','스트레이트','플러시','풀하우스','포카드','스트레이트 플러시','로열 스트레이트 플러시'];
 const BN=[0,0,10,20,40,60,100,200,500,1000];
-const DN={easy:'베팅이 정직해 읽기 쉽습니다.',normal:'기본기가 있고 가끔 허세를 부립니다.',hard:'신호를 읽고 슬로우 플레이·허세를 섞습니다.',vhard:'내 습관을 학습하고 크기·허세로 속입니다.'};
+const DN={easy:'기본기가 탄탄하고 가끔 허세를 부립니다.',normal:'내 교환·베팅·공개 카드를 읽습니다.',hard:'승률을 계산해 팟 오즈로 콜·폴드합니다.',vhard:'승률 계산에 내 폴드 습관까지 학습합니다.'};
 const $=id=>document.getElementById(id);
 let G={pc:1000,ac:1000,pot:0,ph:'idle',hand:[],ah:[],dk:[],sel:new Set(),owed:0,msg:'',diff:'normal',mode:'simple',rd:2,pd:null,sig:0,raises:0};
 let K={};
@@ -221,10 +221,33 @@ function ev(h){
 const NM7=['하이카드','원페어','투페어','트리플','스트레이트','백스트레이트','마운틴','플러시','풀하우스','포카드','스트레이트 플러시','백 스트레이트 플러시','로열 스트레이트 플러시'],SO={0:4,2:3,1:2,3:1};
 function k7(h){const e=ev(h);let c=e[0];c=c==4?(e[1]==14?6:e[1]==5?5:4):c==5?7:c==6?8:c==7?9:c==8?(e[1]==5?11:10):c==9?12:c;return [c,...e.slice(1)]}
 function combos(a,k){if(!k)return [[]];if(a.length<k)return [];return [...combos(a.slice(1),k-1).map(c=>[a[0],...c]),...combos(a.slice(1),k)]}
-function best7(cs){
+function best7c(cs){
  if(cs.length<5){const n={};cs.forEach(c=>n[c.r]=(n[c.r]||0)+1);const g=Object.entries(n).map(([r,v])=>[v,+r]).sort((a,b)=>b[0]-a[0]||b[1]-a[1]);
   const t=g[0][0]==4?9:g[0][0]==3?3:g[0][0]==2?(g[1]&&g[1][0]==2?2:1):0;return [t,...g.map(x=>x[1])]}
  let b=null;combos(cs,5).forEach(c=>{const e=k7(c);if(!b||cmp(e,b)>0)b=e});return b}
+const DECK=[];for(let s=0;s<4;s++)for(let r=2;r<=14;r++)DECK.push({r,s});
+function stH(mk){mk|=(mk>>14&1)<<1;for(let h=14;h>=5;h--){const b=31<<(h-4);if((mk&b)==b)return (h<14&&(mk&62)==62)?5:h}return 0}
+function f7(cs){
+ const c=new Array(15).fill(0),m=[0,0,0,0],n=[0,0,0,0];
+ for(const x of cs){c[x.r]++;m[x.s]|=1<<x.r;n[x.s]++}
+ let fs=-1;for(let s=0;s<4;s++)if(n[s]>=5)fs=s;
+ if(fs>=0){const h=stH(m[fs]);if(h)return [h==14?12:h==5?11:10,h]}
+ let q=0;const t=[],p=[];
+ for(let r=14;r>=2;r--){if(c[r]==4)q=r;else if(c[r]==3)t.push(r);else if(c[r]==2)p.push(r)}
+ const ks=(ex,k)=>{const o=[];for(let r=14;r>=2&&o.length<k;r--)if(c[r]&&!ex.includes(r))o.push(r);return o};
+ if(q)return [9,q,...ks([q],1)];
+ if(t.length&&(t.length>1||p.length))return [8,t[0],Math.max(t[1]||0,p[0]||0)];
+ if(fs>=0){const o=[];for(let r=14;r>=2&&o.length<5;r--)if(m[fs]>>r&1)o.push(r);return [7,...o]}
+ const h=stH(m[0]|m[1]|m[2]|m[3]);if(h)return [h==14?6:h==5?5:4,h];
+ if(t.length)return [3,t[0],...ks([t[0]],2)];
+ if(p.length>=2)return [2,p[0],p[1],...ks([p[0],p[1]],1)];
+ if(p.length==1)return [1,p[0],...ks([p[0]],3)];
+ return [0,...ks([],5)];
+}
+function best7(cs){
+ if(cs.length>=5)return f7(cs);
+ return best7c(cs);
+}
 function vk(cs){const o=cs.filter(c=>c.o),n={};o.forEach(c=>n[c.r]=(n[c.r]||0)+1);
  const g=Object.entries(n).map(([r,v])=>[v,+r]).sort((a,b)=>b[0]-a[0]||b[1]-a[1]);
  return [...g.flat(),SO[o.find(c=>c.r==g[0][1]).s]]}
@@ -234,7 +257,7 @@ function cmp(a,b){for(let i=0;i<Math.max(a.length,b.length);i++){const d=(a[i]||
 
 /* 컴퓨터 교환: 바꿀 카드의 위치 목록 반환 */
 function aiDisc(h,d){
- d=d=='vhard'?'hard':d;
+ d='hard';
  const e=ev(h),idx=[0,1,2,3,4],cnt={};h.forEach(c=>cnt[c.r]=(cnt[c.r]||0)+1);
  if(e[0]>=4)return [];
  let keep=idx.filter(i=>cnt[h[i].r]>1);
@@ -263,22 +286,19 @@ function estO(cs,sig,ai){
  return e}
 function est(){return G.mode=='seven'?estO(G.hand,G.sig,G.ah):(G.pd==null?1.5:[3.5,2,3,1.4,.6,.5][G.pd])+G.sig}
 /* e: 내 족보, s: 내 강도, es: 상대 추정 강도 */
+const TIER={easy:3,normal:4,hard:5,vhard:6};
 function callD(e,s,b,d,pot,es,lo){
- const t=e[0],k=e[1],r=Math.random()/(lo||1);
- if(d=='vhard'){
+ const T=TIER[d],t=e[0],k=e[1],r=Math.random()/(lo||1);
+ if(T>=4){
   const bs=Math.min(G.bs||0,4)*.12,o=b/(pot+b);
   return s>=es-.1-bs||(o<.2&&s>=es-1)||(es<1.6&&r<.16+bs)||(b>=60&&s>=1.2&&es<2.4&&r<.3)}
- if(d=='hard'&&t<=2&&es>=3.4&&b>=50&&r>.3)return false;
+ if(es>=3.4&&t<=2&&b>=50&&r>.3)return false;
  if(t>=2)return true;
- if(d=='easy')return t==1?(b<100||k>=9||r<.5):(b<=20||r<.4);
- if(d=='normal')return t==1?(b<=50||k>=11||r<.3):(b<=20||r<.25);
  return t==1?(b<=20||(k>=10&&b<=50)||r<.3):((b<=20&&r<.6)||r<.15);
 }
 function openD(e,s,d,es,ag){
- const t=e[0],k=e[1],r=Math.random(),q=ag||1;
- if(d=='easy')return t>=3?(r<.7?20:50):t==2?(r<.4?20:0):0;
- if(d=='normal')return t>=4?100:t>=3?50:t>=2?(r<.7?50:20):(t==1&&k>=11)?(r<.6?20:0):(r<.05*q?20:0);
- if(d=='hard')return t>=4?(r<.8?100:50):t>=2?(r<.15?20:50):t==1?(r<.2?0:r<.6?50:20):(r<.22*q?50:r<.4*q?20:0);
+ const T=TIER[d],t=e[0],k=e[1],r=Math.random(),q=ag||1;
+ if(T<=3)return t>=4?(r<.8?100:50):t>=2?(r<.15?20:50):t==1?(r<.2?0:r<.6?50:20):(r<.22*q?50:r<.4*q?20:0);
  if(s>=3)return r<.15?0:r<.7?100:r<.85?50:20;
  if(s>=2)return r<.1?0:r<.55?50:r<.8?100:20;
  if(s>=1.5)return r<.15?0:r<.6?20:50;
@@ -286,44 +306,110 @@ function openD(e,s,d,es,ag){
  return r<bl?[20,50,100][Math.random()*3|0]:0;
 }
 function raiseD(e,s,d,es,ag){
- const t=e[0],r=Math.random();
- if(d=='easy')return 0;
- if(d=='normal')return t>=4?50:(t>=3&&r<.35?50:0);
- if(d=='hard')return t>=3?(r<.8?50:0):(t==2&&r<.2?50:0);
+ const T=TIER[d],t=e[0],r=Math.random();
+ if(T<=3)return t>=3?(r<.8?50:0):(t==2&&r<.2?50:0);
  if(s>=3)return r<.75?(t>=4?100:50):0;
  if(s>=2)return r<.25?50:0;
  return es<1.5&&r<.18*(ag||1)?50:0;
 }
-function aiCall(b){return callD(evA(),sA(),b,G.diff,G.pot,est(),1)}
-function aiOpen(){return Math.min(openD(evA(),sA(),G.diff,est(),1),G.pc,G.ac)}
-function aiRaise(x){if(G.mode=='simple'||G.raises>0)return 0;return Math.max(0,Math.min(raiseD(evA(),sA(),G.diff,est(),1),G.ac-x,G.pc))}
+/* ---- 어려움·매우어려움: 몬테카를로 승률 계산 ---- */
+function mc7(me,opps,N,g){
+ const key=c=>c.r*4+c.s,seen=new Set();
+ me.forEach(c=>seen.add(key(c)));opps.forEach(q=>q.h.forEach(c=>{if(c.o)seen.add(key(c))}));
+ const pool=DECK.filter(c=>!seen.has(key(c))),nm=7-me.length,oo=opps.map(q=>q.h.filter(c=>c.o)),nn=opps.map((q,i)=>q.h.length-oo[i].length+7-q.h.length);
+ let ws=0,wn=0;
+ for(let it=0;it<N;it++){
+  const a=pool.slice();let k=0;
+  const take=n=>{const o=[];for(let j=0;j<n;j++){const x=k+(Math.random()*(a.length-k)|0);const t=a[k];a[k]=a[x];a[x]=t;o.push(a[k++])}return o};
+  const mv=f7(me.concat(take(nm)));let w=1,win=1;
+  for(let i=0;i<opps.length;i++){
+   const ov=f7(oo[i].concat(take(nn[i]))),c=cmp(mv,ov);
+   if(c<0)win=0;else if(c==0)win=Math.min(win,.5);
+   w*=Math.max(.15,1+g*opps[i].sg*(ov[0]-1));
+  }
+  ws+=w*win;wn+=w;
+ }
+ return ws/wn;
+}
+const PRI=[[.3,.5,1,2,8,8,8,8,8,8],[.7,1.5,3,1.5,1.5,1.5,1.5,1.5,1.5,1.5],[.5,.8,1,4,2,2,2,2,2,2],[.5,2.5,1.8,1.2,1,1,1,1,1,1],[1.5,1,.6,.4,.3,.3,.3,.3,.3,.3]];
+function mcD(me,N,g){
+ const key=c=>c.r*4+c.s,seen=new Set(me.map(key)),pool=DECK.filter(c=>!seen.has(key(c))),mv=ev(me),pr=PRI[Math.min(G.pd||0,4)];
+ let ws=0,wn=0;
+ for(let it=0;it<N;it++){
+  const a=pool.slice();for(let k=0;k<5;k++){const x=k+(Math.random()*(a.length-k)|0);const t=a[k];a[k]=a[x];a[x]=t}
+  const ov=ev(a.slice(0,5)),w=pr[ov[0]]*Math.max(.15,1+g*G.sig*(ov[0]-1)),c=cmp(mv,ov);
+  ws+=w*(c>0?1:c==0?.5:0);wn+=w;
+ }
+ return ws/wn;
+}
+/* 승률(eq)·팟오즈·상대 폴드 습관으로 행동 결정. 반환: -1 폴드, 0 체크/콜, 양수 = 판돈 대비 베팅 비율 */
+function decM(eq,call,pot,T,fr,ag,lo,canR,ad){
+ const r=Math.random(),A=(.6)*(ag||1),br=Math.min(1.7,Math.max(.4,1+(fr-.3)*1.8));
+ if(call>0){
+  if(canR&&eq<.32&&r<.07*A*br)return .8;
+  if(canR&&eq>=.8&&r<.7)return r<.3?1:.6;
+  if(canR&&eq>=.66&&r<.2)return .6;
+  const need=call/(pot+call)+.01-Math.min(G.bs||0,4)*.02-((lo||1)-1)*.08-(ad||0);
+  const p=eq>=need+.06?1:eq<need-.06?(T==6?.07:.03):.5+(eq-need)*4;
+  return Math.random()<p?0:-1;
+ }
+ if(!canR)return 0;
+ if(eq>=.8)return r<.05?0:r<.55?1:r<.85?.6:.4;
+ if(eq>=.62)return r<.12?0:r<.5?.6:r<.75?1:.4;
+ if(eq>=.48)return r<.35?0:r<.75?.4:.6;
+ return r<(eq>=.3?.32:.2)*br*A?[.5,.7,.7,1][Math.random()*4|0]:0;
+}
+function eqHU(){
+ const T=TIER[G.diff];if(T<5)return null;const N=T==6?500:150,g=T==6?.5:.3;
+ if(G.mode=='seven')return mc7(G.ah,[{h:G.hand,sg:G.sig}],N,g);
+ if(G.pd!=null&&(G.mode=='simple'||G.mode=='classic'))return mcD(G.ah,N,g);
+ return null;
+}
+function frHU(){return (G.nf+1.5)/(G.nb+4)}
+const amt=(pot,f)=>Math.max(10,Math.round(pot*f/10)*10);
+function aiCall(b){
+ const T=TIER[G.diff],eq=eqHU();
+ if(eq!=null){const f=decM(eq,b,G.pot,T,frHU(),1,1,G.mode!='simple');G.mr=f;return f>=0}
+ G.mr=null;return callD(evA(),sA(),b,G.diff,G.pot,est(),1);
+}
+function aiOpen(){
+ const T=TIER[G.diff],eq=eqHU();let a;
+ if(eq!=null){const f=decM(eq,0,G.pot,T,frHU(),1,1,true);a=f>0?amt(G.pot,f):0}
+ else a=openD(evA(),sA(),G.diff,est(),1);
+ return Math.min(a,G.pc,G.ac);
+}
+function aiRaise(x){
+ if(G.mode=='simple'||G.raises>0)return 0;
+ let a=G.mr!=null?(G.mr>0?amt(G.pot,G.mr):0):raiseD(evA(),sA(),G.diff,est(),1);G.mr=null;
+ return Math.max(0,Math.min(a,G.ac-x,G.pc));
+}
 
 /* ===== 세븐포커 4인 테이블 ===== */
 const NAMES=[['나',1,1],['민수',1.3,1],['영희',.7,.85],['철수',1,1.15]];
 function sync(){const P=G.P;G.pc=P[0].ch;G.hand=P[0].h;G.ac=P.slice(1).reduce((a,p)=>a+p.ch,0)}
-function later(f){const t=G.tok;if(G.fast)return f();setTimeout(()=>{if(t==G.tok)f()},600)}
+function later(f,ms){const t=G.tok;if(G.fast)return f();setTimeout(()=>{if(t==G.tok)f()},ms||600)}
 function over4(){const P=G.P;return P[0].ch<10||P.slice(1).every(p=>p.ch<10)}
 function deal4(){
  const P=G.P;
  if(over4())return newGame();
  P.forEach(p=>{if(p.ch<10)p.x=true});
- G.tok++;G.busy=false;G.dk=deck();G.pot=0;G.rev=false;G.res=null;G.mydis=null;G.rd=0;G.sel=new Set();
- P.forEach(p=>{p.sg=0;p.mb=0;p.last='';p.act=false;p.put=0;if(p.x){p.h=[];p.f=true}else{p.ch-=10;G.pot+=10;p.h=G.dk.splice(0,4);p.f=false}});
+ G.tok++;G.busy=false;G.dk=deck();G.pot=0;G.rev=false;G.allin=false;G.res=null;G.mydis=null;G.rd=0;G.sel=new Set();
+ P.forEach(p=>{p.sg=0;p.mb=0;p.last='';p.act=false;p.put=0;p.tot=p.x?0:10;if(p.x){p.h=[];p.f=true}else{p.ch-=10;G.pot+=10;p.h=G.dk.splice(0,4);p.f=false}});
  sync();sfx('draw',5,.08);G.ph='sdis';G.msg='4장 중 버릴 카드 1장을 고르세요. (카드 클릭 또는 숫자키 1~4)';render();
 }
 function startRound4(note){
- const P=G.P,live=P.filter(p=>!p.f);
- G.bet=0;G.raises=0;G.cap=Math.min(...live.map(p=>p.ch));
+ const P=G.P,live=P.filter(p=>!p.f),chs=live.map(p=>p.ch).sort((a,b)=>b-a);
+ G.bet=0;G.raises=0;G.cap=chs[1]||0;
  P.forEach(p=>{p.put=0;p.act=false;p.last=''});
  let b=live[0];live.forEach(p=>{if(cmp(vk(p.h),vk(b.h))>0)b=p});
  G.cur=P.indexOf(b);G.ph='bet';
  G.lm=`${note?note+' ':''}[${G.rd}/5차 베팅] ${b===P[0]?'내가':b.n+'이(가)'} 보스입니다.`;G.msg=G.lm;
- if(G.cap<=0){G.busy=true;G.msg=G.lm+' 베팅할 칩이 없어 넘어갑니다.';render();return later(end4round)}
+ if(G.cap<=0){G.allin=true;G.busy=true;G.msg=(note?note+' ':'')+'더 베팅할 사람이 없어 남은 카드를 차례로 공개합니다.';render();return later(end4round,1100)}
  turn4();
 }
 function turn4(){
  const P=G.P,live=P.filter(p=>!p.f);
- if(live.length==1)return win4([live[0]],`${live[0]===P[0]?'나':live[0].n}만 남아 판돈을 가져갑니다.`);
+ if(live.length==1)return payout4();
  const need=live.filter(p=>p.ch>0&&(!p.act||p.put<G.bet));
  if(!need.length)return end4round();
  let i=G.cur;while(!need.includes(P[i]))i=(i+1)%4;G.cur=i;
@@ -332,25 +418,33 @@ function turn4(){
 }
 /* a: -1 다이, 0 체크/콜, 양수 베팅/레이즈 */
 function act4(i,a){
- const P=G.P,p=P[i],call=G.bet-p.put;let t;G.busy=true;
+ const P=G.P,p=P[i],call=Math.min(G.bet-p.put,p.ch);let t;G.busy=true;if(G.bet-p.put>0){p.nb++;if(a<0)p.nf++}else p.op++;if(i==0&&G.bet-p.put>0){G.nb++;if(a<0)G.nf++}
  if(a<0){p.f=true;t='다이';if(i==0)sfx('fold')}
  else{
-  const x=a>0?Math.min(a,G.cap-G.bet):0,pay=Math.min(call+x,p.ch);
-  p.ch-=pay;p.put+=pay;G.pot+=pay;
-  if(x>0){G.bet+=x;G.raises++;P.forEach(q=>{if(q!==p)q.act=false});p.sg+=x>=100?1:x>=50?.6:.3;p.mb=Math.max(p.mb,x);t=(call?'레이즈 +':'베팅 ')+x}
+  const x=a>0?Math.max(0,Math.min(a,G.cap-G.bet,p.ch-call)):0,pay=call+x;
+  p.ch-=pay;p.put+=pay;p.tot+=pay;G.pot+=pay;
+  if(x>0){p.bt++;G.bet+=x;G.raises++;P.forEach(q=>{if(q!==p)q.act=false});p.sg+=x>=100?1:x>=50?.6:.3;p.mb=Math.max(p.mb,x);t=(call?'레이즈 +':'베팅 ')+x}
   else{t=call?'콜 '+call:'체크';if(!call)p.sg-=.3}
-  sfx(x||call?'chip':'check');
+  if(p.ch==0&&pay>0)t+=' (올인)';
+  sfx(pay?'chip':'check');
  }
  p.act=true;p.last=t;G.cur=(i+1)%4;G.lm=`${p.n}: ${t}`;G.msg=G.lm;sync();render();later(turn4);
 }
 function aiAct4(p){
- const P=G.P,i=P.indexOf(p),call=G.bet-p.put,e=best7(p.h),d=p.d||G.diff;
- const s=sv0(e)+(d=='vhard'&&G.rd<5?db(p.h):0);
- const opp=P.filter(q=>q!==p&&!q.f),es=Math.max(...opp.map(q=>estO(q.h,q.sg,p.h)));
- const lo=p.tt/(opp.length>2?1.2:1),canR=G.raises<3&&G.cap>G.bet;let a=0;
- if(call>0){if(!callD(e,s,call,d,G.pot,es,lo))return act4(i,-1);a=canR?raiseD(e,s,d,es,p.ag):0}
- else a=canR?openD(e,s,d,es,p.ag):0;
- act4(i,Math.min(a,G.cap-G.bet));
+ const P=G.P,i=P.indexOf(p),call=Math.min(G.bet-p.put,p.ch),facing=G.bet-p.put>0,d=p.d||G.diff,T=TIER[d];
+ const opp=P.filter(q=>q!==p&&!q.f),canR=G.raises<3&&G.cap>G.bet&&p.ch>call;let a=0;
+ if(T>=5){
+  const eq=mc7(p.h,opp.map(q=>({h:q.h,sg:q.sg})),T==6?500:120,T==6?.5:.3),fr=T==6?opp.reduce((a,q)=>a*((q.nf+1.5)/(q.nb+4)),1):Math.pow((G.nf+1.5)/(G.nb+4),opp.length);
+  const bl=opp.reduce((b,q)=>q.put>b.put?q:b,opp[0]),ad=T==6&&facing?((bl.bt+1)/(bl.op+bl.nb+4)-.3)*.25:0;
+  const f=decM(eq,facing?call:0,G.pot,T,fr,p.ag,p.tt,canR,ad);
+  if(f<0)return act4(i,-1);
+  a=f>0?amt(G.pot,f):0;
+ }else{
+  const e=best7(p.h),s=sv0(e)+(T>=4&&G.rd<5?db(p.h):0),es=Math.max(...opp.map(q=>estO(q.h,q.sg,p.h))),lo=p.tt/(opp.length>2?1.2:1);
+  if(facing){if(!callD(e,s,call,d,G.pot,es,lo))return act4(i,-1);a=canR?raiseD(e,s,d,es,p.ag):0}
+  else a=canR?openD(e,s,d,es,p.ag):0;
+ }
+ act4(i,Math.min(a,G.cap-G.bet,p.ch-call));
 }
 function end4round(){
  if(G.rd>=5)return show4();
@@ -359,15 +453,26 @@ function end4round(){
  sfx('draw');startRound4(`${G.rd+2}번째 카드를 받았습니다.`);
 }
 function show4(){
- const live=G.P.filter(p=>!p.f),es=live.map(p=>best7(p.h));let b=es[0];es.forEach(e=>{if(cmp(e,b)>0)b=e});
- const w=live.filter((p,i)=>cmp(es[i],b)==0),me=G.P[0];
+ const me=G.P[0];
  if(!me.f&&me.mb>=50)G.bs=best7(me.h)[0]<=1?(G.bs||0)+1:Math.max(0,(G.bs||0)-.5);
- G.rev=true;win4(w,`${w.map(p=>p.n).join('·')} 승리 (${NM7[b[0]]}).`);
+ G.rev=true;payout4();
 }
-function win4(w,m){
- const sh=Math.floor(G.pot/w.length),me=G.P[0];
- w.forEach((p,k)=>p.ch+=sh+(k?0:G.pot-sh*w.length));
- G.res=w.includes(me)?'w':'l';G.msg=m+(w.includes(me)?` 내가 ${sh}칩을 획득했습니다!`:'');
+/* 사이드 팟: 올인 금액 단계별로 판돈을 나눠 최고 족보에게 지급 */
+function payout4(){
+ const P=G.P,live=P.filter(p=>!p.f),me=P[0],es=new Map(live.map(p=>[p,best7(p.h)]));
+ const lv=[...new Set(live.map(p=>p.tot))].sort((a,b)=>a-b),got=new Map(P.map(p=>[p,0]));
+ let prev=0,left=G.pot;
+ lv.forEach((L,k)=>{
+  const amt=k==lv.length-1?left:P.reduce((a,p)=>a+Math.max(0,Math.min(p.tot,L)-prev),0);
+  left-=amt;prev=L;
+  const el=live.filter(p=>p.tot>=L);let b=es.get(el[0]);el.forEach(p=>{if(cmp(es.get(p),b)>0)b=es.get(p)});
+  const w=el.filter(p=>cmp(es.get(p),b)==0),sh=Math.floor(amt/w.length);
+  w.forEach((p,j)=>got.set(p,got.get(p)+sh+(j?0:amt-sh*w.length)));
+ });
+ P.forEach(p=>p.ch+=got.get(p));
+ const top=[...es.values()].reduce((a,e)=>cmp(e,a)>0?e:a),gs=P.filter(p=>got.get(p)>0).map(p=>`${p.n} +${got.get(p)}`).join(', ');
+ G.res=got.get(me)>me.tot?'w':got.get(me)>0?'t':'l';
+ G.msg=live.length==1?`${live[0]===me?'나':live[0].n}만 남았습니다. 획득: ${gs}`:`최고 족보 ${live.filter(p=>cmp(es.get(p),top)==0).map(p=>p.n).join('·')} (${NM7[top[0]]}). 획득: ${gs}`;
  G.pot=0;end4();
 }
 function end4(){
@@ -376,9 +481,9 @@ function end4(){
  sfx(G.res||'t',1,0,.35);render();
 }
 function seat(p,i){
- const open=p.h.filter(c=>c.o),sh=G.rev&&!p.f,cur=G.cur==i&&G.ph=='bet';
+ const open=p.h.filter(c=>c.o),sh=(G.rev||G.allin)&&!p.f,cur=G.cur==i&&G.ph=='bet';
  const nm=p.x?'탈락':sh?NM7[best7(p.h)[0]]:(open.length?'공개: '+NM7[best7(open)[0]]:'');
- return `<div class="seat${p.f?' fold':''}${cur?' cur':''}${p.x?' out':''}"><div class="sname"><b>${p.n}</b> 칩 ${p.ch}</div><div class="mh">${p.h.map(c=>sh||c.o?card(c,0,null,'xs'):back('xs')).join('')}</div><div class="nm">${nm}</div><div class="st">${p.x?'':p.f?'다이':p.last||''}</div></div>`}
+ return `<div class="seat${p.f?' fold':''}${cur?' cur':''}${p.x?' out':''}"><div class="sname"><b>${p.n}</b> 칩 ${p.ch}</div><div class="mh">${p.h.map(c=>sh||c.o?card(c,0,null,'xs'):back('xs')).join('')}</div><div class="nm">${nm}</div><div class="st">${p.x?'':p.f?'다이':(p.last||(p.ch==0&&p.tot>0?'올인':''))}</div></div>`}
 function deadGrid(){
  const seen=new Set();
  G.P[0].h.forEach(c=>seen.add(c.r+'-'+c.s));if(G.mydis)seen.add(G.mydis.r+'-'+G.mydis.s);
@@ -394,8 +499,8 @@ function render4(){
  $('pn').textContent=me.h.length?NM7[best7(me.h)[0]]+(me.f?' (다이)':''):'';
  $('msg').textContent=g.msg;
  if(ph=='bet'&&g.cur==0&&!g.busy&&!me.f){
-  const call=g.bet-me.put,room=g.cap-g.bet,canR=g.raises<3&&room>0;
-  h=bt('q',call?`콜 ${call}`:'체크',()=>act4(0,0),call?'':'sub');
+  const call=Math.min(g.bet-me.put,me.ch),room=Math.min(g.cap-g.bet,me.ch-call),canR=g.raises<3&&room>0;
+  h=bt('q',call?`콜 ${call}${call>=me.ch?' 올인':''}`:'체크',()=>act4(0,0),call?'':'sub');
   if(canR){
    const hf=Math.max(10,Math.round(g.pot/20)*10),fl=Math.max(10,Math.round(g.pot/10)*10);
    const L=[['w',g.bet?'따당 +'+g.bet:'삥 10',g.bet||10],['e','하프 +'+hf,hf],['r','풀 +'+fl,fl]];
@@ -409,7 +514,7 @@ function render4(){
 
 function note(){$('dn').textContent=DN[G.diff]}
 function setMode(m){G.mode=m;newGame()}
-function newGame(){G.tok=(G.tok||0)+1;G.busy=false;G.bs=0;if(G.mode=='seven4')G.P=NAMES.map(([n,ag,tt])=>({n,ag,tt,ch:1000,h:[],f:false,x:false,put:0,act:false,sg:0,mb:0,last:''}));G.pc=G.ac=1000;G.ph='idle';G.hand=[];G.ah=[];G.pot=0;G.rev=false;G.msg='새 게임입니다. 칩 1000개로 시작합니다.';deal()}
+function newGame(){G.tok=(G.tok||0)+1;G.busy=false;G.bs=0;G.nb=0;G.nf=0;G.mr=null;if(G.mode=='seven4')G.P=NAMES.map(([n,ag,tt])=>({n,ag,tt,ch:1000,h:[],f:false,x:false,put:0,act:false,sg:0,mb:0,last:'',nb:0,nf:0,bt:0,op:0}));G.pc=G.ac=1000;G.ph='idle';G.hand=[];G.ah=[];G.pot=0;G.rev=false;G.msg='새 게임입니다. 칩 1000개로 시작합니다.';deal()}
 function deal(){
  if(G.mode=='seven4')return deal4();
  if(G.pc<10||G.ac<10)return newGame();
@@ -427,7 +532,7 @@ function aiPick(h){
  h.splice(sc.indexOf(Math.min(...sc)),1);
  const c2={};h.forEach(c=>c2[c.r]=(c2[c.r]||0)+1);
  const all=h.map((c,i)=>i),un=all.filter(i=>c2[h[i].r]==1),pool=un.length?un:all;
- h[G.diff=='easy'?Math.random()*3|0:pool.sort((a,b)=>h[b].r-h[a].r)[0]].o=true;
+ h[pool.sort((a,b)=>h[b].r-h[a].r)[0]].o=true;
 }
 function startRound(){
  G.raises=0;G.owed=0;G.ph='bet';G.aiFirst=cmp(vk(G.hand),vk(G.ah))<0;
@@ -453,8 +558,8 @@ function drawCards(){
 }
 /* x: 0=체크/콜, 양수=베팅/레이즈, -1=폴드 */
 function act(x){
- if(x<0){sfx('fold');G.res='l';G.ac+=G.pot;G.msg=`폴드했습니다. 판돈 ${G.pot}칩은 컴퓨터가 가져갑니다.`;return end()}
- const o=G.owed;x=Math.max(0,Math.min(x,G.ac,G.pc-o));
+ if(x<0){if(G.owed>0){G.nb++;G.nf++}sfx('fold');G.res='l';G.ac+=G.pot;G.msg=`폴드했습니다. 판돈 ${G.pot}칩은 컴퓨터가 가져갑니다.`;return end()}
+ const o=G.owed;if(o)G.nb++;x=Math.max(0,Math.min(x,G.ac,G.pc-o));
  sfx(x||o?'chip':'check');G.pc-=o+x;G.pot+=o+x;G.owed=0;
  if(!x){
   if(o||G.aiFirst)return stage(o?'콜했습니다.':'둘 다 체크했습니다.');
