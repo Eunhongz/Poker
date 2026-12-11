@@ -59,6 +59,10 @@ kbd{font:11px 'Malgun Gothic','맑은 고딕',sans-serif;opacity:.75;margin-left
 .dg span{background:var(--panel);border:1px solid var(--line);border-radius:3px;padding:3px 0;color:#111}
 .dg .rd{color:#c4372b}.dg .gone{opacity:.2;text-decoration:line-through}
 summary{cursor:pointer}
+.tbar{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin-bottom:10px;font-size:14px}
+.tp{margin-bottom:10px}.tp h3{margin:10px 0 6px;font-size:17px}.tp p{margin:6px 0}
+.tp .opts{display:grid;gap:8px;margin:10px 0}.tp .opt{text-align:left;font-weight:400;line-height:1.5}
+.c.pkd{outline:2px dashed #7be0a4}
 .c.op{box-shadow:0 0 0 3px var(--brass),0 2px 5px rgba(0,0,0,.35)}
 @media (hover:none){kbd,.kn{display:none}}
 .c.s{width:44px;height:62px;font-size:17px}
@@ -111,10 +115,13 @@ li{margin:4px 0}
   </select>
   <button class="btn sub" onclick="newGame()">새 게임</button>
   <label for="mode">모드</label>
-  <select id="mode" onchange="setMode(this.value)"><option value="simple">간단</option><option value="classic">클래식</option><option value="seven">세븐포커(한국식)</option><option value="seven4">세븐포커 4인(한국식)</option></select>
+  <select id="mode" onchange="setMode(this.value)"><option value="simple">간단</option><option value="classic">클래식</option><option value="seven">세븐포커(한국식)</option><option value="seven4">세븐포커 4인(한국식)</option><option value="tour">세븐포커 토너먼트</option></select>
+  <label style="font-size:13px"><input type="checkbox" id="fast" onchange="G.speed=this.checked?250:600"> 빠르게</label>
   <span class="muted" id="dn"></span>
  </div>
- <div class="table">
+ <div id="tbar" class="tbar" hidden></div>
+ <div id="tpanel" class="card-box tp" hidden></div>
+ <div class="table" id="tbl">
   <div class="row" id="arow"><span>컴퓨터 칩 <b id="ac">1000</b></span><span id="an" class="name"></span></div>
   <div class="hand" id="ah"></div>
   <div class="seats" id="seats" hidden></div>
@@ -163,6 +170,16 @@ li{margin:4px 0}
   <li>화면 아래 <b>공개 카드 현황</b>을 펼치면 내가 본 카드(내 카드, 공개 카드, 내가 버린 카드)가 흐리게 표시됩니다. 흐리지 않은 카드가 상대 손에 있을 수 있는 카드입니다.</li>
   <li>베팅은 보스부터 시계 방향으로 돕니다. 레이즈는 한 라운드에 3번까지입니다. 올인한 사람이 있어도 나머지는 계속 베팅하고, 판돈은 올인한 금액만큼씩 나뉩니다(사이드 팟). 더 베팅할 사람이 없으면 남은 카드를 차례로 공개합니다.</li>
   <li>끝까지 남은 사람 중 가장 높은 족보가 판돈을 가져가고, 비기면 나눕니다. 칩이 10 미만이 되면 탈락합니다.</li>
+ </ul></div>
+ <h2>세븐포커 토너먼트</h2>
+ <div class="card-box"><ul>
+  <li>4인 테이블에서 컴퓨터 3명의 칩을 <b>전부 따면</b> 다음 단계로 올라갑니다. 단계 1부터 시작해 점점 강한 상대가 나옵니다.</li>
+  <li>매 테이블 <b>500칩만 걸고</b> 시작합니다. 이기고 딴 칩은 <b>금고</b>에 보관되고, 다음 테이블은 다시 500칩으로 시작합니다.</li>
+  <li>칩을 모두 잃으면 런이 끝납니다. 점수는 <b>깬 단계 × 1000 + 금고 칩</b>입니다.</li>
+  <li>참가비는 <b>5판마다 2배</b>로 올라 테이블이 길어지지 않습니다.</li>
+  <li><b>5단계마다 BOSS 테이블</b>이 나옵니다. 격파하면 보너스를 3개 중 1개 고릅니다(엿보기, 다이 보험, 참가비 반값, 시작 칩 +100, 금고 +10%).</li>
+  <li>10단계부터 상대 칩이 750, 15단계부터 1000으로 늘어 판이 커집니다. 컴퓨터는 성격이 제각각이라 같은 상대도 판마다 다르게 움직일 수 있습니다.</li>
+  <li>런이 끝나면 이름을 등록해 랭킹에 올릴 수 있습니다. (이 브라우저 안에 저장됩니다.)</li>
  </ul></div>
  <h2>키보드 조작</h2>
  <div class="card-box"><ul>
@@ -218,10 +235,10 @@ li{margin:4px 0}
  </ol></div>
  <h3 style="font-size:15px;margin:14px 0 6px">외우는 시간</h3>
  <div class="card-box"><ul>
-  <li><b>쉬움 15초</b> 카드당 약 0.75초. 위치까지 차분히 외울 수 있습니다.</li>
-  <li><b>보통 10초</b> 기본 설정. 전부는 못 외우므로 같은 숫자·같은 무늬가 몰린 곳을 골라 외우는 요령이 필요합니다.</li>
-  <li><b>어려움 7초</b> 눈에 띄는 페어와 무늬 덩어리 몇 곳만 기억할 수 있습니다.</li>
-  <li><b>극한 4초</b> 거의 직관 승부입니다.</li>
+  <li><b>쉬움 12초</b> 카드당 약 0.75초. 위치까지 차분히 외울 수 있습니다.</li>
+  <li><b>보통 8초</b> 기본 설정. 전부는 못 외우므로 같은 숫자·같은 무늬가 몰린 곳을 골라 외우는 요령이 필요합니다.</li>
+  <li><b>어려움 5초</b> 눈에 띄는 페어와 무늬 덩어리 몇 곳만 기억할 수 있습니다.</li>
+  <li><b>극한 3초</b> 거의 직관 승부입니다.</li>
  </ul>
  <p class="muted">새 카드가 무엇일지 모르므로, 한 가지 조합에 매달리기보다 “페어·같은 무늬·이어진 숫자” 여러 곳을 넓게 기억해 두세요.</p></div>
  <h3 style="font-size:15px;margin:14px 0 6px">점수표</h3>
@@ -344,9 +361,11 @@ function estO(cs,sig,ai){
  return e}
 function est(){return G.mode=='seven'?estO(G.hand,G.sig,G.ah):(G.pd==null?1.5:[3.5,2,3,1.4,.6,.5][G.pd])+G.sig}
 /* e: 내 족보, s: 내 강도, es: 상대 추정 강도 */
-const TIER={easy:3,normal:4,hard:5,vhard:6};
+const TIER={e1:1,e2:2,easy:3,normal:4,hard:5,vhard:6};
 function callD(e,s,b,d,pot,es,lo){
  const T=TIER[d],t=e[0],k=e[1],r=Math.random()/(lo||1);
+ if(T==1)return t>=1||r<.6;
+ if(T==2)return t>=2||(t==1?(b<=50||k>=11||r<.3):(b<=20||r<.25));
  if(T>=4){
   const bs=Math.min(G.bs||0,4)*.12,o=b/(pot+b);
   return s>=es-.1-bs||(o<.2&&s>=es-1)||(es<1.6&&r<.16+bs)||(b>=60&&s>=1.2&&es<2.4&&r<.3)}
@@ -356,6 +375,8 @@ function callD(e,s,b,d,pot,es,lo){
 }
 function openD(e,s,d,es,ag){
  const T=TIER[d],t=e[0],k=e[1],r=Math.random(),q=ag||1;
+ if(T==1)return t>=3?(r<.7?20:50):t==2?(r<.4?20:0):0;
+ if(T==2)return t>=4?100:t>=3?50:t>=2?(r<.7?50:20):(t==1&&k>=11)?(r<.6?20:0):(r<.05*q?20:0);
  if(T<=3)return t>=4?(r<.8?100:50):t>=2?(r<.15?20:50):t==1?(r<.2?0:r<.6?50:20):(r<.22*q?50:r<.4*q?20:0);
  if(s>=3)return r<.15?0:r<.7?100:r<.85?50:20;
  if(s>=2)return r<.1?0:r<.55?50:r<.8?100:20;
@@ -365,6 +386,8 @@ function openD(e,s,d,es,ag){
 }
 function raiseD(e,s,d,es,ag){
  const T=TIER[d],t=e[0],r=Math.random();
+ if(T==1)return 0;
+ if(T==2)return t>=4?50:(t>=3&&r<.35?50:0);
  if(T<=3)return t>=3?(r<.8?50:0):(t==2&&r<.2?50:0);
  if(s>=3)return r<.75?(t>=4?100:50):0;
  if(s>=2)return r<.25?50:0;
@@ -401,7 +424,7 @@ function mcD(me,N,g){
  return ws/wn;
 }
 /* 승률(eq)·팟오즈·상대 폴드 습관으로 행동 결정. 반환: -1 폴드, 0 체크/콜, 양수 = 판돈 대비 베팅 비율 */
-function decM(eq,call,pot,T,fr,ag,lo,canR,ad){
+function decM(eq,call,pot,T,fr,ag,lo,canR,ad,sl){
  const r=Math.random(),A=(.6)*(ag||1),br=Math.min(1.7,Math.max(.4,1+(fr-.3)*1.8));
  if(call>0){
   if(canR&&eq<.32&&r<.07*A*br)return .8;
@@ -412,7 +435,7 @@ function decM(eq,call,pot,T,fr,ag,lo,canR,ad){
   return Math.random()<p?0:-1;
  }
  if(!canR)return 0;
- if(eq>=.8)return r<.05?0:r<.55?1:r<.85?.6:.4;
+ if(eq>=.8)return r<(sl==null?.05:sl)?0:r<.55?1:r<.85?.6:.4;
  if(eq>=.62)return r<.12?0:r<.5?.6:r<.75?1:.4;
  if(eq>=.48)return r<.35?0:r<.75?.4:.6;
  return r<(eq>=.3?.32:.2)*br*A?[.5,.7,.7,1][Math.random()*4|0]:0;
@@ -445,14 +468,15 @@ function aiRaise(x){
 /* ===== 세븐포커 4인 테이블 ===== */
 const NAMES=[['나',1,1],['민수',1.3,1],['영희',.7,.85],['철수',1,1.15]];
 function sync(){const P=G.P;G.pc=P[0].ch;G.hand=P[0].h;G.ac=P.slice(1).reduce((a,p)=>a+p.ch,0)}
-function later(f,ms){const t=G.tok;if(G.fast)return f();setTimeout(()=>{if(t==G.tok)f()},ms||600)}
-function over4(){const P=G.P;return P[0].ch<10||P.slice(1).every(p=>p.ch<10)}
+function later(f,ms){const t=G.tok;if(G.fast)return f();setTimeout(()=>{if(t==G.tok)f()},ms||G.speed||600)}
+function over4(){const P=G.P,mc=G.tour?1:10;return P[0].ch<mc||P.slice(1).every(p=>p.ch<mc)}
 function deal4(){
  const P=G.P;
  if(over4())return newGame();
- P.forEach(p=>{if(p.ch<10)p.x=true});
+ const mc=G.tour?1:10,ante=G.tour?(TR.hn++,TR.ante=anteFor(TR.hn)):10;
+ P.forEach(p=>{if(p.ch<mc)p.x=true});
  G.tok++;G.busy=false;G.dk=deck();G.pot=0;G.rev=false;G.allin=false;G.res=null;G.mydis=null;G.rd=0;G.sel=new Set();
- P.forEach(p=>{p.sg=0;p.mb=0;p.last='';p.act=false;p.put=0;p.tot=p.x?0:10;if(p.x){p.h=[];p.f=true}else{p.ch-=10;G.pot+=10;p.h=G.dk.splice(0,4);p.f=false}});
+ P.forEach(p=>{p.sg=0;p.mb=0;p.last='';p.act=false;p.put=0;p.pk=[];if(p.vr){p.ag=.4+Math.random()*1.5;p.tt=.7+Math.random()*.7;p.sl=Math.random()*.4}if(p.x){p.tot=0;p.h=[];p.f=true}else{const pay=Math.min(ante,p.ch);p.tot=pay;p.ch-=pay;G.pot+=pay;p.h=G.dk.splice(0,4);p.f=false}});
  sync();sfx('draw',5,.08);G.ph='sdis';G.msg='4장 중 버릴 카드 1장을 고르세요. (카드 클릭 또는 숫자키 1~4)';render();
 }
 function startRound4(note){
@@ -477,7 +501,7 @@ function turn4(){
 /* a: -1 다이, 0 체크/콜, 양수 베팅/레이즈 */
 function act4(i,a){
  const P=G.P,p=P[i],call=Math.min(G.bet-p.put,p.ch);let t;G.busy=true;if(G.bet-p.put>0){p.nb++;if(a<0)p.nf++}else p.op++;if(i==0&&G.bet-p.put>0){G.nb++;if(a<0)G.nf++}
- if(a<0){p.f=true;t='다이';if(i==0)sfx('fold')}
+ if(a<0){p.f=true;t='다이';if(i==0){sfx('fold');if(G.tour&&TR.it.ins>0&&p.tot>1){const rf=Math.floor(p.tot/2);p.ch+=rf;p.tot-=rf;G.pot-=rf;TR.it.ins--;t='다이 (보험 +'+rf+')'}}}
  else{
   const x=a>0?Math.max(0,Math.min(a,G.cap-G.bet,p.ch-call)):0,pay=call+x;
   p.ch-=pay;p.put+=pay;p.tot+=pay;G.pot+=pay;
@@ -494,14 +518,15 @@ function aiAct4(p){
  if(T>=5){
   const eq=mc7(p.h,opp.map(q=>({h:q.h,sg:q.sg})),T==6?500:120,T==6?.5:.3),fr=T==6?opp.reduce((a,q)=>a*((q.nf+1.5)/(q.nb+4)),1):Math.pow((G.nf+1.5)/(G.nb+4),opp.length);
   const bl=opp.reduce((b,q)=>q.put>b.put?q:b,opp[0]),ad=T==6&&facing?((bl.bt+1)/(bl.op+bl.nb+4)-.3)*.25:0;
-  const f=decM(eq,facing?call:0,G.pot,T,fr,p.ag,p.tt,canR,ad);
+  const f=decM(eq,facing?call:0,G.pot,T,fr,p.ag,p.tt,canR,ad,p.sl);
   if(f<0)return act4(i,-1);
-  a=f>0?amt(G.pot,f):0;
+  a=f>0?amt(G.pot,f*(p.sz||1)):0;
  }else{
   const e=best7(p.h),s=sv0(e)+(T>=4&&G.rd<5?db(p.h):0),es=Math.max(...opp.map(q=>estO(q.h,q.sg,p.h))),lo=p.tt/(opp.length>2?1.2:1);
   if(facing){if(!callD(e,s,call,d,G.pot,es,lo))return act4(i,-1);a=canR?raiseD(e,s,d,es,p.ag):0}
   else a=canR?openD(e,s,d,es,p.ag):0;
  }
+ if(T<5&&p.sz&&a)a=Math.round(a*p.sz/10)*10;
  act4(i,Math.min(a,G.cap-G.bet,p.ch-call));
 }
 function end4round(){
@@ -533,23 +558,107 @@ function payout4(){
  G.msg=live.length==1?`${live[0]===me?'나':live[0].n}만 남았습니다. 획득: ${gs}`:`최고 족보 ${live.filter(p=>cmp(es.get(p),top)==0).map(p=>p.n).join('·')} (${NM7[top[0]]}). 획득: ${gs}`;
  G.pot=0;end4();
 }
+
+/* ===== 세븐포커 토너먼트 ===== */
+let TR={};
+const LVL=['e1','e2','easy','normal','hard','vhard'];
+const PN=['민수','영희','철수','지훈','수아','도현','하린','태오','서연','준호','미라','강우'];
+const PERS=[{k:'공격',ag:1.7,tt:1,sl:.03,sz:1.3},{k:'신중',ag:.45,tt:.8,sl:.1,sz:.8},{k:'콜러',ag:.6,tt:1.5,sl:.05,sz:.9},{k:'함정',ag:.8,tt:.95,sl:.4,sz:1},{k:'변덕',vr:1,ag:1,tt:1,sl:.2,sz:1},{k:'균형',ag:1,tt:1,sl:.08,sz:1},{k:'허세',ag:2,tt:.9,sl:.02,sz:1.5}];
+const BOSS=[[['블러프 대왕',0],['철벽 마담',1],['함정 닥터',3]],[['잭팟 김',6],['안개 속의 이',4],['균형의 신',5]]];
+const BONUS={peek:['👁 엿보기 2회','상대의 비공개 카드를 몰래 2번 볼 수 있습니다.'],ins:['🛡 다이 보험 2회','다이할 때 이번 판에 낸 칩의 절반을 돌려받습니다. (2번)'],half:['💸 참가비 반값','다음 테이블 참가비가 절반입니다.'],start:['➕ 시작 칩 +100','이후 모든 테이블을 100칩 더 가지고 시작합니다. (영구)'],vb:['🏦 금고 +10%','이후 금고에 쌓이는 칩이 10% 늘어납니다. (영구, 중복 가능)']};
+const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=t=>t.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const tscore=()=>TR.cleared*1000+TR.vault;
+function anteFor(hn){return Math.max(5,Math.round(10*Math.pow(2,Math.floor((hn-1)/5))*(TR.half?.5:1)))}
+function lvlFor(st){const b=st%5==0,pos=(st-1)*.42+(b?1.5:0),sp=b?.6:1.4;return Math.max(0,Math.min(5,Math.round(pos+(Math.random()-.5)*sp)))}
+function rkGet(){try{return JSON.parse(localStorage.getItem('pk-rank')||'[]')}catch(e){return []}}
+function bestGet(){try{return JSON.parse(localStorage.getItem('pk-tbest')||'{}')}catch(e){return {}}}
+function bestSave(){const b=bestGet(),s=tscore();if(!b.s||s>b.s){try{localStorage.setItem('pk-tbest',JSON.stringify({s,st:TR.cleared,v:TR.vault}))}catch(e){}}}
+function tourNew(){TR={stage:1,cleared:0,vault:0,halfNext:false,reg:0,it:{peek:0,ins:0,start:0,vb:0}};tourTable()}
+function tourTable(){
+ const st=TR.stage,boss=st%5==0,aic=st>=15?1000:st>=10?750:500;
+ TR.boss=boss;TR.my=500+100*TR.it.start;TR.hn=0;TR.half=TR.halfNext;TR.halfNext=false;TR.ante=anteFor(1);
+ let ns,ps;
+ if(boss){const b=BOSS[(st/5-1)%2];ns=b.map(x=>x[0]);ps=b.map(x=>PERS[x[1]])}else{ns=sh(PN).slice(0,3);ps=sh(PERS).slice(0,3)}
+ const mk=(n,ch,ex)=>({n,ag:1,tt:1,sl:.08,sz:1,ch,h:[],f:false,x:false,put:0,act:false,sg:0,mb:0,last:'',nb:0,nf:0,bt:0,op:0,tot:0,pk:[],...ex});
+ G.P=[mk('나',TR.my,{}),...ns.map((n,i)=>mk(n,aic,{...ps[i],d:LVL[lvlFor(st)]}))];
+ G.ph='tintro';G.msg='';G.rev=false;G.pot=0;G.tok++;G.busy=false;sync();render();
+}
+function tourCheck(){
+ const P=G.P,me=P[0];
+ if(me.ch<1){TR.reg=0;sfx('l');bestSave();G.ph='tover';render();return true}
+ if(P.slice(1).every(p=>p.ch<1)){
+  const add=Math.round((me.ch-TR.my)*(1+.1*TR.it.vb));
+  TR.vault+=add;TR.cleared=TR.stage;TR.last={gain:add};TR.opts=sh(Object.keys(BONUS)).slice(0,3);bestSave();
+  G.ph=TR.boss?'tbonus':'tclear';sfx('w',1,0,.2);render();return true}
+ return false;
+}
+function nextStage(){TR.stage++;tourTable()}
+function chooseBonus(i){
+ const k=TR.opts&&TR.opts[i];if(!k)return;
+ if(k=='half')TR.halfNext=true;else TR.it[k]+=k=='peek'||k=='ins'?2:1;
+ nextStage();
+}
+function peek(){
+ const me=G.P[0],c=G.P.filter(q=>q!==me&&!q.f&&q.h.some((x,k)=>!x.o&&!(q.pk||[]).includes(k)));
+ if(!c.length||TR.it.peek<1)return;
+ const q=c[Math.random()*c.length|0],ks=q.h.map((x,k)=>k).filter(k=>!q.h[k].o&&!(q.pk||[]).includes(k));
+ q.pk=(q.pk||[]).concat(ks[Math.random()*ks.length|0]);TR.it.peek--;
+ G.lm=`👁 ${q.n}의 비공개 카드를 엿봤습니다.`;G.msg=G.lm+' 내 차례입니다.';sfx('open');render();
+}
+function regRank(){
+ if(TR.reg)return;const n=($('tname').value||'').trim().slice(0,10)||'익명',id=Date.now(),L=rkGet();
+ L.push({id,n,s:tscore(),st:TR.cleared,v:TR.vault});L.sort((a,b)=>b.s-a.s);
+ try{localStorage.setItem('pk-rank',JSON.stringify(L.slice(0,30)))}catch(e){}
+ TR.reg=id;TR.rank=L.findIndex(r=>r.id==id)+1;render();
+}
+function rkTable(me){
+ const L=rkGet().slice(0,10);if(!L.length)return '<p class="muted">아직 등록된 기록이 없습니다.</p>';
+ return `<div class="wrap"><table><thead><tr><th>순위</th><th>이름</th><th>점수</th><th>단계</th><th>금고</th></tr></thead><tbody>${L.map((r,i)=>`<tr${me&&me===r.id?' style="font-weight:700"':''}><td>${i+1}</td><td>${esc(r.n)}</td><td>${r.s}</td><td>${r.st}</td><td>${r.v}</td></tr>`).join('')}</tbody></table></div>`;
+}
+function tbarHTML(){
+ const it=TR.it,b=bestGet();
+ return `🏆 <b>단계 ${TR.stage}${TR.boss?' · BOSS':''}</b> · 금고 <b>${TR.vault}</b> · 점수 <b>${tscore()}</b> · 참가비 ${TR.ante||anteFor(1)} · 👁${it.peek} 🛡${it.ins}${TR.halfNext?' 💸':''}${it.start?' ➕'+it.start:''}${it.vb?' 🏦'+it.vb:''}${b.s?` · <span class="muted">최고 ${b.s}점 (${b.st}단계)</span>`:''}`;
+}
+function renderT(){
+ const g=G,ph=g.ph,ai=g.P.slice(1);let h='';
+ $('tbl').hidden=true;$('tpanel').hidden=false;
+ if(ph=='tintro'){
+  h=`<h3>${TR.boss?'👑 BOSS 테이블 · ':'🏆 '}단계 ${TR.stage}</h3><p>상대: <b>${ai.map(p=>p.n).join(' · ')}</b> <span class="muted">(성격은 직접 읽어 보세요)</span></p><p>내 칩 ${TR.my} · 상대 칩 ${ai[0].ch}씩 · 참가비 ${anteFor(1)}부터 5판마다 2배</p>`;
+  if(TR.stage==1)h+=`<p class="muted">테이블의 칩을 전부 따면 다음 단계로 올라가고, 딴 칩은 금고에 보관됩니다. 칩을 모두 잃으면 끝나며 점수는 (깬 단계 × 1000 + 금고 칩)입니다.</p><h3>🏅 내 브라우저 랭킹</h3>`+rkTable(0);
+  h+=`<div class="acts">${bt('sp','테이블 입장',deal4)}</div>`;
+ }else if(ph=='tclear'||ph=='tbonus'){
+  h=`<p>${g.msg}</p><h3>🎉 단계 ${TR.stage} 완승!</h3><p>획득 칩 <b>+${TR.last.gain}</b> → 금고 <b>${TR.vault}</b> · 점수 <b>${tscore()}</b></p>`;
+  if(ph=='tbonus')h+=`<p><b>BOSS 격파 보너스</b>를 1개 고르세요. (숫자키 1~3)</p><div class="opts">`+TR.opts.map((k,i)=>`<button class="btn sub opt" onclick="chooseBonus(${i})"><b>${i+1}. ${BONUS[k][0]}</b><br><span class="muted">${BONUS[k][1]}</span></button>`).join('')+`</div>`;
+  else h+=`<div class="acts">${bt('sp','다음 단계로',nextStage)}</div>`;
+ }else{
+  h=`<p>${g.msg}</p><h3>💀 런 종료</h3><p>도달 단계 <b>${TR.stage}</b> (깬 단계 ${TR.cleared}) · 금고 <b>${TR.vault}</b> · 최종 점수 <b>${tscore()}</b></p>`;
+  h+=TR.reg?`<p>등록 완료! 현재 <b>${TR.rank}위</b></p>`:`<p><input id="tname" maxlength="10" placeholder="이름 (10자까지)" aria-label="이름" style="font:inherit;padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--fg)"> <button class="btn" onclick="regRank()">랭킹 등록</button></p>`;
+  h+=rkTable(TR.reg)+`<div class="acts">${bt('sp','다시 도전',newGame)}</div>`;
+ }
+ $('tpanel').innerHTML=h;
+}
+
 function end4(){
  const P=G.P,me=P[0];G.ph='over';G.busy=false;sync();
- if(me.ch<10)G.msg+=' 칩이 부족해 게임이 끝났습니다.';else if(P.slice(1).every(p=>p.ch<10))G.msg+=' 모든 상대를 이겼습니다! 최종 승리!';
- sfx(G.res||'t',1,0,.35);render();
+ if(!G.tour){if(me.ch<10)G.msg+=' 칩이 부족해 게임이 끝났습니다.';else if(P.slice(1).every(p=>p.ch<10))G.msg+=' 모든 상대를 이겼습니다! 최종 승리!'}
+ sfx(G.res||'t',1,0,.35);if(G.tour&&tourCheck())return;render();
 }
 function seat(p,i){
  const open=p.h.filter(c=>c.o),sh=(G.rev||G.allin)&&!p.f,cur=G.cur==i&&G.ph=='bet';
  const nm=p.x?'탈락':sh?NM7[best7(p.h)[0]]:(open.length?'공개: '+NM7[best7(open)[0]]:'');
- return `<div class="seat${p.f?' fold':''}${cur?' cur':''}${p.x?' out':''}"><div class="sname"><b>${p.n}</b> 칩 ${p.ch}</div><div class="mh">${p.h.map(c=>sh||c.o?card(c,0,null,'xs'):back('xs')).join('')}</div><div class="nm">${nm}</div><div class="st">${p.x?'':p.f?'다이':(p.last||(p.ch==0&&p.tot>0?'올인':''))}</div></div>`}
+ return `<div class="seat${p.f?' fold':''}${cur?' cur':''}${p.x?' out':''}"><div class="sname"><b>${p.n}</b> 칩 ${p.ch}</div><div class="mh">${p.h.map((c,k)=>sh||c.o?card(c,0,null,'xs'):(p.pk&&p.pk.includes(k))?card(c,0,null,'xs pkd'):back('xs')).join('')}</div><div class="nm">${nm}</div><div class="st">${p.x?'':p.f?'다이':(p.last||(p.ch==0&&p.tot>0?'올인':''))}</div></div>`}
 function deadGrid(){
  const seen=new Set();
  G.P[0].h.forEach(c=>seen.add(c.r+'-'+c.s));if(G.mydis)seen.add(G.mydis.r+'-'+G.mydis.s);
- G.P.forEach((p,i)=>{if(i)p.h.forEach(c=>{if(c.o||G.rev)seen.add(c.r+'-'+c.s)})});
+ G.P.forEach((p,i)=>{if(i)p.h.forEach((c,k)=>{if(c.o||G.rev||(p.pk&&p.pk.includes(k)))seen.add(c.r+'-'+c.s)})});
  let h='';[0,2,1,3].forEach(s=>{for(let r=14;r>=2;r--)h+=`<span class="${s==1||s==2?'rd':''}${seen.has(r+'-'+s)?' gone':''}">${rk(r)}${SU[s]}</span>`});
  return `<div class="dg">${h}</div><p class="muted">흐린 카드는 내가 이미 본 카드입니다. 흐리지 않은 카드가 상대 손에 있을 수 있는 카드입니다.</p>`}
 function render4(){
  const g=G,P=g.P,me=P[0],ph=g.ph;let h='';
+ $('tbar').hidden=!g.tour;if(g.tour)$('tbar').innerHTML=tbarHTML();
+ if(g.tour&&['tintro','tclear','tbonus','tover'].includes(ph))return renderT();
+ $('tpanel').hidden=true;$('tbl').hidden=false;
  $('arow').hidden=true;$('ah').hidden=true;$('seats').hidden=false;$('deadbox').hidden=false;
  $('pc').textContent=me.ch;$('pot').textContent=g.pot;$('an').textContent='';
  $('seats').innerHTML=P.slice(1).map((p,i)=>seat(p,i+1)).join('');
@@ -566,13 +675,14 @@ function render4(){
    if(!L.some(a=>a[2]==room))h+=bt('t','올인 +'+room,()=>act4(0,room));
   }
   h+=bt('y','다이',()=>act4(0,-1),'no');
+  if(g.tour&&TR.it.peek>0&&P.some(q=>q!==me&&!q.f&&q.h.some((c,k)=>!c.o&&!(q.pk||[]).includes(k))))h+=bt('u',`👁 엿보기 ${TR.it.peek}`,peek,'sub');
  }else if(ph=='over')h=over4()?bt('sp','새 게임',newGame):bt('sp','다음 판',deal);
  $('acts').innerHTML=h;$('dead').innerHTML=deadGrid();
 }
 
 function note(){$('dn').textContent=DN[G.diff]}
-function setMode(m){G.mode=m;newGame()}
-function newGame(){G.tok=(G.tok||0)+1;G.busy=false;G.bs=0;G.nb=0;G.nf=0;G.mr=null;if(G.mode=='seven4')G.P=NAMES.map(([n,ag,tt])=>({n,ag,tt,ch:1000,h:[],f:false,x:false,put:0,act:false,sg:0,mb:0,last:'',nb:0,nf:0,bt:0,op:0}));G.pc=G.ac=1000;G.ph='idle';G.hand=[];G.ah=[];G.pot=0;G.rev=false;G.msg='새 게임입니다. 칩 1000개로 시작합니다.';deal()}
+function setMode(m){G.tour=m=='tour';G.mode=G.tour?'seven4':m;newGame()}
+function newGame(){G.tok=(G.tok||0)+1;G.busy=false;G.bs=0;G.nb=0;G.nf=0;G.mr=null;if(G.tour){tourNew();return}if(G.mode=='seven4')G.P=NAMES.map(([n,ag,tt])=>({n,ag,tt,ch:1000,h:[],f:false,x:false,put:0,act:false,sg:0,mb:0,last:'',nb:0,nf:0,bt:0,op:0}));G.pc=G.ac=1000;G.ph='idle';G.hand=[];G.ah=[];G.pot=0;G.rev=false;G.msg='새 게임입니다. 칩 1000개로 시작합니다.';deal()}
 function deal(){
  if(G.mode=='seven4')return deal4();
  if(G.pc<10||G.ac<10)return newGame();
@@ -605,6 +715,7 @@ function next7(){
  G.msg+=` ${G.rd+2}번째 카드를 받았습니다.`;sfx('draw');startRound();
 }
 function pick(i){
+ if(G.ph=='tbonus'){chooseBonus(i);return}
  if(G.ph=='sdis'&&i<G.hand.length){sfx('discard');G.mydis=G.hand[i];G.hand.splice(i,1);G.ph='sopen';G.msg='공개할 카드 1장을 고르세요. (숫자키 1~3) 나머지 2장은 숨겨집니다.';return render()}
  if(G.ph=='sopen'&&i<G.hand.length){sfx('open');if(G.mode=='seven4'){G.hand[i].o=true;for(let k=1;k<4;k++)if(!G.P[k].x)aiPick(G.P[k].h);G.rd=1;return startRound4('')}G.hand[i].o=true;aiPick();G.rd=1;G.msg='';return startRound()}
  if(G.ph!='draw')return;sfx('tick');G.sel.has(i)?G.sel.delete(i):G.sel.add(i);render()}
@@ -651,6 +762,7 @@ function bt(k,l,f,c){K[k]=f;return `<button class="btn ${c||''}" onclick="K['${k
 function render(){
  const g=G;K={};
  if(g.mode=='seven4')return render4();
+ $('tbar').hidden=true;$('tpanel').hidden=true;$('tbl').hidden=false;
  $('arow').hidden=false;$('ah').hidden=false;$('seats').hidden=true;$('deadbox').hidden=true;
  $('ac').textContent=g.ac;$('pc').textContent=g.pc;$('pot').textContent=g.pot;
  const sm7=g.mode=='seven';
