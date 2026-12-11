@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>포커 게임</title>
-<meta name="claude:search" content="컴퓨터와 겨루는 포커 게임. 5카드 드로우(간단·클래식)와 한국식 세븐포커, 컴퓨터 3명과 함께하는 세븐포커 4인 테이블을 고를 수 있다. 쉬움부터 매우어려움까지 난이도가 있고 효과음과 단축키를 지원한다. 규칙, 족보 예시, 공개 카드 현황표가 있다. 비디오 포커, 홀덤과 비슷한 카드 게임.">
+<meta name="claude:search" content="컴퓨터와 겨루는 포커 게임. 5카드 드로우(간단·클래식)와 한국식 세븐포커, 컴퓨터 3명과 함께하는 세븐포커 4인 테이블을 고를 수 있다. 쉬움부터 매우어려움까지 난이도가 있고 효과음과 단축키를 지원한다. 규칙, 족보 예시, 공개 카드 현황표가 있다. 비디오 포커, 홀덤과 비슷한 카드 게임. 번외 게임으로 카드 25장을 외웠다가 새 카드 3장과 조합하는 기억력 게임 메모리 포커도 있다.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="apple-touch-icon" href="icon.jpg">
 <link rel="icon" type="image/jpeg" href="icon.jpg">
@@ -78,12 +78,30 @@ li{margin:4px 0}
 .muted{color:var(--muted);font-size:13px}
 [hidden]{display:none!important}
 @media (max-width:420px){.c{width:48px;height:70px;font-size:19px}.hand{gap:5px}}
+
+/* 메모리 포커 */
+#mp .info{text-align:center;min-height:48px}
+#mp .cd{height:10px;background:rgba(0,0,0,.35);border-radius:6px;overflow:hidden;margin:6px 0 10px}
+#mp .cd i{display:block;height:100%;width:100%;background:var(--brass)}
+#mp .mgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;max-width:400px;margin:0 auto}
+#mp .mgrid .c{width:auto;height:auto;aspect-ratio:5/7;font-size:clamp(14px,4.4vw,24px)}
+#mp .c.back.sel{background:repeating-linear-gradient(45deg,#8c2a22 0 6px,#a63329 6px 12px)}
+#mp .c.pk{cursor:pointer}
+#mp .c.sel{outline:4px solid var(--brass);transform:translateY(-3px)}
+#mp .c.mine{outline:4px solid var(--brass)}
+#mp .c.best{outline:4px dashed #7be0a4}
+#mp .c.mine.best{outline:4px solid #7be0a4}
+#mp .nw{display:flex;gap:8px;justify-content:center;align-items:center;margin:12px 0 4px;min-height:70px}
+#mp .nw .lb{font-size:13px;opacity:.85;margin-right:4px}
+#mp .res{background:var(--panel);color:var(--fg);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-top:10px}
+#mp .res .ex{display:flex;gap:4px;margin:4px 0}#mp .res p{margin:8px 0 2px}
+#mp .bar b{font-size:16px}
 </style>
 </head>
 <body>
 <main>
 <header class="hd"><h1>🃏 포커 게임</h1><button id="snd" class="snd" onclick="toggleSnd()" aria-label="효과음 켜기/끄기 (M)" aria-pressed="true" title="효과음 켜기/끄기 (M)">🔊</button></header>
-<nav><button id="t1" class="on" onclick="tab(1)">게임</button><button id="t2" onclick="tab(2)">규칙 · 족보 점수</button></nav>
+<nav><button id="t1" class="on" onclick="tab(1)">게임</button><button id="t2" onclick="tab(2)">규칙 · 족보 점수</button><button id="t3" onclick="tab(3)">🧠 메모리 포커</button></nav>
 
 <section id="game">
  <div class="bar">
@@ -171,6 +189,46 @@ li{margin:4px 0}
   <p>판돈 40칩을 <b>원페어</b>로 이기면: 40 + 0 = <b>40칩</b>을 받습니다.</p>
   <p>상대가 폴드하면 보너스 없이 판돈만 가져갑니다.</p>
  </div>
+</section>
+
+<section id="mp" hidden>
+ <div class="bar">
+  <label for="m_lv">난이도</label>
+  <select id="m_lv" onchange="MP.setLv(this.value)">
+   <option value="easy">쉬움 (20초)</option><option value="normal" selected>보통 (12초)</option><option value="hard">어려움 (8초)</option><option value="xhard">극한 (5초)</option>
+  </select>
+  <span id="m_rd" class="muted"></span><span>총점 <b id="m_tot">0</b></span><span class="muted" id="m_bst"></span>
+ </div>
+ <div class="table">
+  <div class="info" id="m_info"></div>
+  <div class="cd" id="m_cdw" hidden><i id="m_cdb"></i></div>
+  <div class="mgrid" id="m_grid"></div>
+  <div class="nw" id="m_nw"></div>
+  <div class="msg" id="m_msg"></div>
+  <div class="acts" id="m_acts"></div>
+ </div>
+ <div class="res" id="m_res" hidden></div>
+ <details class="card-box" style="margin-top:12px"><summary><b>메모리 포커 규칙 · 점수표</b></summary><h3 style="font-size:15px;margin:14px 0 6px">게임 방법</h3>
+ <div class="card-box"><ol>
+  <li>5×5, 카드 25장이 정해진 시간 동안 보였다가 <b>가려집니다</b>.</li>
+  <li>이어서 <b>새 카드 3장</b>이 공개됩니다.</li>
+  <li>기억을 더듬어 가려진 카드 중 <b>2장</b>을 고릅니다. 새 카드 3장 + 고른 2장으로 5장 족보가 만들어집니다.</li>
+  <li>공개되면 내 조합과 <b>25장 중 만들 수 있었던 최고 조합</b>을 비교해 달성률을 보여 줍니다.</li>
+  <li>5라운드 합계 점수로 등급이 정해집니다.</li>
+ </ol></div>
+ <h3 style="font-size:15px;margin:14px 0 6px">외우는 시간</h3>
+ <div class="card-box"><ul>
+  <li><b>쉬움 20초</b> 카드당 약 0.8초. 위치까지 차분히 외울 수 있습니다.</li>
+  <li><b>보통 12초</b> 기본 설정. 전부는 못 외우므로 같은 숫자·같은 무늬가 몰린 곳을 골라 외우는 요령이 필요합니다.</li>
+  <li><b>어려움 8초</b> 눈에 띄는 페어와 무늬 덩어리 몇 곳만 기억할 수 있습니다.</li>
+  <li><b>극한 5초</b> 거의 직관 승부입니다.</li>
+ </ul>
+ <p class="muted">새 카드가 무엇일지 모르므로, 한 가지 조합에 매달리기보다 “페어·같은 무늬·이어진 숫자” 여러 곳을 넓게 기억해 두세요.</p></div>
+ <h3 style="font-size:15px;margin:14px 0 6px">점수표</h3>
+ <p class="muted">점수 = 족보 기본 점수 + 대표 카드의 숫자(A=14, K=13 …)</p>
+ <div class="wrap"><table id="m_tb"><thead><tr><th>족보</th><th>예시</th><th>기본 점수</th></tr></thead><tbody></tbody></table></div>
+ <p class="muted">예) 새 카드 K♠ 9♠ 4♠ + 고른 카드 A♠ 2♠ → 같은 무늬 5장 = 플러시 450점 + 가장 높은 숫자 A(14) = <b>464점</b></p>
+</details>
 </section>
 </main>
 
@@ -626,9 +684,9 @@ const DS=['같은 무늬 10-J-Q-K-A. 가장 강한 패','같은 무늬 연속 �
 
 (function(){const E=[['마운틴',['A♠','K♥','Q♦','J♣','10♠']],['백스트레이트',['A♠','2♥','3♦','4♣','5♠']],['백 스트레이트 플러시',['A♥','2♥','3♥','4♥','5♥']]];
  $('ex7').innerHTML=E.map(e=>`<p><b>${e[0]}</b><div class="ex">${e[1].map(pc).join('')}</div></p>`).join('')})();
-function tab(n){$('game').hidden=n!=1;$('rules').hidden=n!=2;$('t1').className=n==1?'on':'';$('t2').className=n==2?'on':''}
+function tab(n){if(n!=3&&typeof MP!='undefined')MP.leave();$('game').hidden=n!=1;$('rules').hidden=n!=2;$('mp').hidden=n!=3;['t1','t2','t3'].forEach((k,i)=>$(k).className=n==i+1?'on':'')}
 document.addEventListener('keydown',e=>{
- if(e.repeat||!$('rules').hidden||e.ctrlKey||e.metaKey||e.altKey||/SELECT|INPUT|TEXTAREA/.test(e.target.tagName))return;
+ if(e.repeat||!$('rules').hidden||!$('mp').hidden||e.ctrlKey||e.metaKey||e.altKey||/SELECT|INPUT|TEXTAREA/.test(e.target.tagName))return;
  const c=e.code.replace(/^(Digit|Numpad)/,''),k=c=='Space'?'sp':c.replace(/^Key/,'').toLowerCase();
  if(/^[1-5]$/.test(k)){e.preventDefault();pick(+k-1);return}
  if(K[k]){e.preventDefault();if(document.activeElement)document.activeElement.blur();K[k]()}
@@ -636,6 +694,102 @@ document.addEventListener('keydown',e=>{
 document.addEventListener('keyup',e=>{if(e.code=='Space'&&$('rules').hidden&&!/SELECT/.test(e.target.tagName))e.preventDefault()});
 $('snd').textContent=SND?'🔊':'🔇';$('snd').setAttribute('aria-pressed',SND);
 note();render();
+</script>
+<script>
+/* ===== 번외: 메모리 포커 ===== */
+const MP=(()=>{
+
+const BASE=[10,50,120,200,350,450,600,900,1500,3000],ROUNDS=5;
+const LV={easy:[20,'쉬움'],normal:[12,'보통'],hard:[8,'어려움'],xhard:[5,'극한']};
+let S={ph:'idle',lv:'normal',round:0,total:0,grid:[],nw:[],sel:[],left:0,hist:[],best:null,act:null,tm:null};
+
+const score=e=>BASE[e[0]]+e[1];
+function face(c,x){const red=c.s==1||c.s==2;return `<div class="c${red?' r':''}${x||''}"><span>${rk(c.r)}</span><span>${SU[c.s]}</span></div>`}
+function bestOf(){
+ let b=null;
+ for(let i=0;i<25;i++)for(let j=i+1;j<25;j++){const e=ev([...S.nw,S.grid[i],S.grid[j]]);if(!b||cmp(e,b.e)>0)b={i,j,e}}
+ return b;
+}
+function getBest(){try{return JSON.parse(localStorage.getItem('mp-best')||'{}')}catch(e){return {}}}
+function setBest(v){try{const b=getBest();if(!b[S.lv]||v>b[S.lv]){b[S.lv]=v;localStorage.setItem('mp-best',JSON.stringify(b));return true}}catch(e){}return false}
+
+function setLv(v){S.lv=v;reset()}
+function reset(){clearInterval(S.tm);S={...S,ph:'idle',round:0,total:0,grid:[],nw:[],sel:[],hist:[],best:null};render()}
+function start(){S.round++;const d=deck();S.grid=d.slice(0,25);S.nw=d.slice(25,28);S.sel=[];S.best=null;S.ph='show';S.left=LV[S.lv][0];
+ clearInterval(S.tm);S.tm=setInterval(tick,100);render()}
+function tick(){S.left=Math.max(0,S.left-.1);const t=LV[S.lv][0];$('m_cdb').style.width=(S.left/t*100)+'%';if($('m_sec'))$('m_sec').textContent=Math.ceil(S.left);if(S.left<=0)blind()}
+function blind(){if(S.ph!='show')return;clearInterval(S.tm);S.ph='blind';render();setTimeout(()=>{if(S.ph=='blind'){S.ph='pick';render()}},700)}
+function toggle(i){
+ if(S.ph!='pick')return;
+ const k=S.sel.indexOf(i);if(k>=0)S.sel.splice(k,1);else if(S.sel.length<2)S.sel.push(i);
+ render();
+}
+function confirmPick(){
+ if(S.ph!='pick'||S.sel.length!=2)return;
+ const e=ev([...S.nw,S.grid[S.sel[0]],S.grid[S.sel[1]]]),b=bestOf();
+ S.best=b;S.mine=e;S.ph='result';S.total+=score(e);S.hist.push([score(e),score(b.e)]);render();
+}
+function next(){if(S.round>=ROUNDS){S.ph='final';const nb=setBest(S.total);S.newBest=nb;render()}else start()}
+
+function render(){
+ const s=S,L=LV[s.lv];
+ $('m_rd').textContent=s.round?`${s.round}/${ROUNDS}라운드`:'';$('m_tot').textContent=s.total;
+ const bb=getBest()[s.lv];$('m_bst').textContent=bb?`최고 ${bb}점`:'';
+ $('m_cdw').hidden=s.ph!='show';
+ const faceUp=s.ph=='show'||s.ph=='result';
+ let g='';
+ for(let i=0;i<25;i++){
+  const c=s.grid[i];
+  if(!c){g+='<div class="c back"></div>';continue}
+  if(faceUp){
+   let x='';
+   if(s.ph=='result'){if(s.sel.includes(i))x+=' mine';if(s.best&&(s.best.i==i||s.best.j==i))x+=' best'}
+   g+=face(c,x);
+  }else{
+   const sel=s.sel.includes(i);
+   g+=`<div class="c back${s.ph=='pick'?' pk':''}${sel?' sel':''}"${s.ph=='pick'?` tabindex="0" role="button" aria-label="가려진 카드 ${i+1}번" onclick="MP.toggle(${i})" onkeydown="if(event.key==='Enter'){event.preventDefault();MP.toggle(${i})}"`:''}></div>`;
+  }
+ }
+ $('m_grid').innerHTML=g;
+ $('m_nw').innerHTML=(s.ph=='pick'||s.ph=='result')?`<span class="lb">새 카드</span>`+s.nw.map(c=>face(c,' s')).join(''):'';
+ let info='',msg='',acts='';s.act=null;
+ const btn=(l,f,dis,cls)=>{s.act=dis?null:f;return `<button class="btn ${cls||''}" ${dis?'disabled':''} onclick="MP.act()">${l}<kbd>Space</kbd></button>`};
+ if(s.ph=='idle'){info='카드 25장을 외웠다가, 새 카드 3장과 조합할 2장을 기억으로 고르세요.';msg=`난이도 ${L[1]}: ${L[0]}초 동안 보여 줍니다. 총 ${ROUNDS}라운드.`;acts=btn('게임 시작',start)}
+ else if(s.ph=='show'){info=`👀 외우세요! <b id="m_sec">${Math.ceil(s.left)}</b>초`;msg='같은 숫자와 같은 무늬가 몰린 곳을 눈여겨보세요.';acts=btn('다 외웠어요 (바로 가리기)',blind,false,'sub')}
+ else if(s.ph=='blind'){info='🙈 카드를 가립니다…'}
+ else if(s.ph=='pick'){info='새 카드 3장이 나왔습니다. 가려진 카드 <b>2장</b>을 고르세요.';msg=`선택 ${s.sel.length}/2`;acts=btn('이 조합으로 확인',confirmPick,s.sel.length!=2)}
+ else if(s.ph=='result'){
+  const my=score(s.mine),bs=score(s.best.e),mh=[...s.nw,s.grid[s.sel[0]],s.grid[s.sel[1]]],bh=[...s.nw,s.grid[s.best.i],s.grid[s.best.j]];
+  info=`<b>${NM[s.mine[0]]}</b> · <b>${my}점</b>`;
+  msg=my>=bs?'🎯 최고 조합을 찾았습니다!':`최고 조합은 ${bs}점이었어요 (달성률 ${Math.round(my/bs*100)}%)`;
+  $('m_res').hidden=false;
+  $('m_res').innerHTML=`<p><b>내 조합</b> · ${NM[s.mine[0]]} ${my}점</p><div class="ex">${mh.map(c=>face(c,' s')).join('')}</div><p><b>최고 조합</b> · ${NM[s.best.e[0]]} ${bs}점 <span class="muted">(초록 점선 카드)</span></p><div class="ex">${bh.map(c=>face(c,' s')).join('')}</div>`;
+  acts=btn(s.round>=ROUNDS?'결과 보기':'다음 라운드',next);
+ }else if(s.ph=='final'){
+  const my=s.hist.reduce((a,h)=>a+h[0],0),bs=s.hist.reduce((a,h)=>a+h[1],0),p=my/bs*100;
+  const gr=p>=92?'S 기억의 신':p>=80?'A 포커 고수':p>=65?'B 쓸 만한 기억력':p>=50?'C 보통':'D 조금 더 집중!';
+  info=`<b>총점 ${my}점</b> · 달성률 ${Math.round(p)}%`;msg=`등급 ${gr}${s.newBest?' 🏆 최고 기록 갱신!':''}`;
+  $('m_res').hidden=false;
+  $('m_res').innerHTML=s.hist.map((h,i)=>`<p>${i+1}라운드 · 내 점수 ${h[0]} / 최고 ${h[1]}</p>`).join('');
+  acts=btn('다시 하기',reset);
+ }
+ if(s.ph!='result'&&s.ph!='final')$('m_res').hidden=true;
+ $('m_info').innerHTML=info;$('m_msg').textContent=msg.replace(/<[^>]+>/g,'');$('m_acts').innerHTML=acts;
+}
+(function(){
+ const EX=[['A♠','K♠','Q♠','J♠','10♠'],['9♥','8♥','7♥','6♥','5♥'],['K♠','K♥','K♦','K♣','3♠'],['Q♠','Q♥','Q♦','8♣','8♠'],['A♦','J♦','8♦','5♦','2♦'],['9♣','8♦','7♠','6♥','5♦'],['7♠','7♥','7♦','K♣','2♠'],['J♠','J♥','4♦','4♣','9♠'],['10♠','10♥','A♦','6♣','3♠'],['A♠','J♥','8♦','5♣','2♠']];
+ const pc=x=>{const su=x.slice(-1),r=x.slice(0,-1);return `<div class="c s${su=='♥'||su=='♦'?' r':''}"><span>${r}</span><span>${su}</span></div>`};
+ $('m_tb').tBodies[0].innerHTML=EX.map((e,i)=>{const t=9-i;return `<tr><td><b>${NM[t]}</b></td><td><div class="ex">${e.map(pc).join('')}</div></td><td>${BASE[t]}</td></tr>`}).join('');
+})();
+document.addEventListener('keydown',e=>{
+ if(e.code!='Space'||e.repeat||$('mp').hidden||/SELECT|INPUT|TEXTAREA/.test(e.target.tagName))return;
+ e.preventDefault();if(document.activeElement)document.activeElement.blur();
+ if(S.act)S.act();
+});
+document.addEventListener('keyup',e=>{if(e.code=='Space'&&!$('mp').hidden&&!/SELECT/.test(e.target.tagName))e.preventDefault()});
+render();
+return {toggle,setLv,act:()=>{if(S.act)S.act()},leave:()=>{if(S.ph=='show'||S.ph=='blind')reset()}};
+})();
 </script>
 </body>
 </html>
