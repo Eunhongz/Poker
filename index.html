@@ -100,6 +100,32 @@ li{margin:4px 0}
 #mp .res{background:var(--panel);color:var(--fg);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-top:10px}
 #mp .res .ex{display:flex;gap:4px;margin:4px 0}#mp .res p{margin:8px 0 2px}
 #mp .bar b{font-size:16px}
+
+/* 화면 압축: 스크롤 없이 플레이 */
+main{padding:10px 12px}
+.hd{margin-bottom:6px}
+h1{font-size:18px;margin:0}
+.snd{width:42px;height:42px;font-size:22px}
+nav{margin-bottom:8px}
+nav button{padding:7px 4px;font-size:14px}
+.bar{gap:6px;margin-bottom:6px}
+.bar select{padding:5px 6px;font-size:13px}
+.bar .btn{padding:6px 10px;font-size:13px}
+#dn{display:none}
+.tbar{padding:5px 8px;margin-bottom:6px;font-size:12px}
+.table{padding:8px 8px 0;border-width:4px;border-radius:14px}
+.row{margin-bottom:2px}
+.hand{min-height:0;padding:6px 0 4px;gap:6px}
+#ph{padding-bottom:24px}
+.pot{margin:2px 0;font-size:14px}.pot b{font-size:18px}
+.seat{padding:5px 3px}.seat .mh{min-height:38px;margin:4px 0 2px}.seat .nm,.seat .st{min-height:15px;font-size:11px}
+.msg{min-height:34px;padding:6px 10px;margin:6px 0 0;font-size:14px}
+.dock{position:sticky;bottom:0;z-index:5;margin:0 -8px;padding:6px 8px 8px;background:linear-gradient(to bottom,rgba(20,85,58,0),var(--felt2) 18%)}
+.dock .acts{margin-top:6px}
+.dock .btn{padding:9px 14px}
+@media (hover:none){#ph{padding-bottom:6px}}
+@media (max-width:520px){.bar label{display:none}}
+@media (max-height:780px){.c{width:50px;height:70px;font-size:20px}.c.s{width:40px;height:56px;font-size:16px}.c.xs{width:26px;height:38px;font-size:11px}}
 </style>
 </head>
 <body>
@@ -110,12 +136,12 @@ li{margin:4px 0}
 <section id="game">
  <div class="bar">
   <label for="diff">난이도</label>
-  <select id="diff" onchange="G.diff=this.value;note()">
+  <select id="diff" aria-label="난이도" onchange="G.diff=this.value;note()">
    <option value="easy">쉬움</option><option value="normal" selected>보통</option><option value="hard">어려움</option><option value="vhard">매우어려움</option>
   </select>
   <button class="btn sub" onclick="newGame()">새 게임</button>
   <label for="mode">모드</label>
-  <select id="mode" onchange="setMode(this.value)"><option value="simple">간단</option><option value="classic">클래식</option><option value="seven">세븐포커(한국식)</option><option value="seven4">세븐포커 4인(한국식)</option><option value="tour">세븐포커 토너먼트</option></select>
+  <select id="mode" aria-label="모드" onchange="setMode(this.value)"><option value="simple">간단</option><option value="classic">클래식</option><option value="seven">세븐포커(한국식)</option><option value="seven4">세븐포커 4인(한국식)</option><option value="tour">세븐포커 토너먼트</option></select>
   <label style="font-size:13px"><input type="checkbox" id="fast" onchange="G.speed=this.checked?250:600"> 빠르게</label>
   <span class="muted" id="dn"></span>
  </div>
@@ -129,8 +155,8 @@ li{margin:4px 0}
   <div class="hand" id="ph"></div>
   <div class="name" id="pn"></div>
   <div class="row"><span>내 칩 <b id="pc">1000</b></span><span class="muted" style="color:#cfe;">참가비 10</span></div>
-  <div class="msg" id="msg">“게임 시작”을 눌러 첫 판을 시작하세요.</div>
-  <div class="acts" id="acts"></div>
+  <div class="dock"><div class="msg" id="msg">“게임 시작”을 눌러 첫 판을 시작하세요.</div>
+  <div class="acts" id="acts"></div></div>
  </div>
  <details id="deadbox" class="card-box" hidden style="margin-top:10px"><summary><b>공개 카드 현황</b> (읽기 도우미)</summary><div id="dead"></div></details>
 </section>
@@ -235,10 +261,10 @@ li{margin:4px 0}
  </ol></div>
  <h3 style="font-size:15px;margin:14px 0 6px">외우는 시간</h3>
  <div class="card-box"><ul>
-  <li><b>쉬움 12초</b> 카드당 약 0.75초. 위치까지 차분히 외울 수 있습니다.</li>
-  <li><b>보통 8초</b> 기본 설정. 전부는 못 외우므로 같은 숫자·같은 무늬가 몰린 곳을 골라 외우는 요령이 필요합니다.</li>
-  <li><b>어려움 5초</b> 눈에 띄는 페어와 무늬 덩어리 몇 곳만 기억할 수 있습니다.</li>
-  <li><b>극한 3초</b> 거의 직관 승부입니다.</li>
+  <li><b>쉬움 15초</b> 카드당 약 0.9초. 위치까지 차분히 외울 수 있습니다.</li>
+  <li><b>보통 10초</b> 기본 설정. 전부는 못 외우므로 같은 숫자·같은 무늬가 몰린 곳을 골라 외우는 요령이 필요합니다.</li>
+  <li><b>어려움 7초</b> 눈에 띄는 페어와 무늬 덩어리 몇 곳만 기억할 수 있습니다.</li>
+  <li><b>극한 4초</b> 거의 직관 승부입니다.</li>
  </ul>
  <p class="muted">새 카드가 무엇일지 모르므로, 한 가지 조합에 매달리기보다 “페어·같은 무늬·이어진 숫자” 여러 곳을 넓게 기억해 두세요.</p></div>
  <h3 style="font-size:15px;margin:14px 0 6px">점수표</h3>
@@ -447,7 +473,7 @@ function eqHU(){
  return null;
 }
 function frHU(){return (G.nf+1.5)/(G.nb+4)}
-const amt=(pot,f)=>Math.max(10,Math.round(pot*f/10)*10);
+const amt=(pot,f)=>Math.max(G.tour?TR.ante:10,Math.round(pot*f/10)*10);
 function aiCall(b){
  const T=TIER[G.diff],eq=eqHU();
  if(eq!=null){const f=decM(eq,b,G.pot,T,frHU(),1,1,G.mode!='simple');G.mr=f;return f>=0}
@@ -522,11 +548,12 @@ function aiAct4(p){
   if(f<0)return act4(i,-1);
   a=f>0?amt(G.pot,f*(p.sz||1)):0;
  }else{
-  const e=best7(p.h),s=sv0(e)+(T>=4&&G.rd<5?db(p.h):0),es=Math.max(...opp.map(q=>estO(q.h,q.sg,p.h))),lo=p.tt/(opp.length>2?1.2:1);
-  if(facing){if(!callD(e,s,call,d,G.pot,es,lo))return act4(i,-1);a=canR?raiseD(e,s,d,es,p.ag):0}
-  else a=canR?openD(e,s,d,es,p.ag):0;
+  const e=best7(p.h),s=sv0(e)+(T>=4&&G.rd<5?db(p.h):0),es=Math.max(...opp.map(q=>estO(q.h,q.sg,p.h))),lo=p.tt/(opp.length>2?1.2:1),F=G.tour?Math.max(1,TR.ante/10):1;
+  if(facing){if(!callD(e,s,call/F,d,G.pot/F,es,lo))return act4(i,-1);a=canR?raiseD(e,s,d,es,p.ag)*F:0}
+  else a=canR?openD(e,s,d,es,p.ag)*F:0;
  }
  if(T<5&&p.sz&&a)a=Math.round(a*p.sz/10)*10;
+ if(a>0&&G.tour)a=Math.max(a,TR.ante);
  act4(i,Math.min(a,G.cap-G.bet,p.ch-call));
 }
 function end4round(){
@@ -576,7 +603,7 @@ function bestGet(){try{return JSON.parse(localStorage.getItem('pk-tbest')||'{}')
 function bestSave(){const b=bestGet(),s=tscore();if(!b.s||s>b.s){try{localStorage.setItem('pk-tbest',JSON.stringify({s,st:TR.cleared,v:TR.vault}))}catch(e){}}}
 function tourNew(){TR={stage:1,cleared:0,vault:0,halfNext:false,reg:0,it:{peek:0,ins:0,start:0,vb:0}};tourTable()}
 function tourTable(){
- const st=TR.stage,boss=st%5==0,aic=st>=15?1000:st>=10?750:500;
+ const st=TR.stage,boss=st%5==0,aic=Math.min(1000,st<15?150+25*(st-1):500+40*(st-14));
  TR.boss=boss;TR.my=500+100*TR.it.start;TR.hn=0;TR.half=TR.halfNext;TR.halfNext=false;TR.ante=anteFor(1);
  let ns,ps;
  if(boss){const b=BOSS[(st/5-1)%2];ns=b.map(x=>x[0]);ps=b.map(x=>PERS[x[1]])}else{ns=sh(PN).slice(0,3);ps=sh(PERS).slice(0,3)}
@@ -669,8 +696,8 @@ function render4(){
   const call=Math.min(g.bet-me.put,me.ch),room=Math.min(g.cap-g.bet,me.ch-call),canR=g.raises<3&&room>0;
   h=bt('q',call?`콜 ${call}${call>=me.ch?' 올인':''}`:'체크',()=>act4(0,0),call?'':'sub');
   if(canR){
-   const hf=Math.max(10,Math.round(g.pot/20)*10),fl=Math.max(10,Math.round(g.pot/10)*10);
-   const L=[['w',g.bet?'따당 +'+g.bet:'삥 10',g.bet||10],['e','하프 +'+hf,hf],['r','풀 +'+fl,fl]];
+   const mn=g.tour?TR.ante:10,hf=Math.max(mn,Math.round(g.pot/20)*10),fl=Math.max(mn,Math.round(g.pot/10)*10);
+   const L=[['w',g.bet?'따당 +'+g.bet:'삥 '+mn,g.bet||mn],['e','하프 +'+hf,hf],['r','풀 +'+fl,fl]];
    L.filter(a=>a[2]>0&&a[2]<=room).forEach(a=>h+=bt(a[0],a[1],()=>act4(0,a[2])));
    if(!L.some(a=>a[2]==room))h+=bt('t','올인 +'+room,()=>act4(0,room));
   }
@@ -680,8 +707,8 @@ function render4(){
  $('acts').innerHTML=h;$('dead').innerHTML=deadGrid();
 }
 
-function note(){$('dn').textContent=DN[G.diff]}
-function setMode(m){G.tour=m=='tour';G.mode=G.tour?'seven4':m;newGame()}
+function note(){$('dn').textContent=G.tour?'컴퓨터 실력은 단계가 올라갈수록 강해집니다.':DN[G.diff]}
+function setMode(m){G.tour=m=='tour';G.mode=G.tour?'seven4':m;$('diff').disabled=G.tour;note();newGame()}
 function newGame(){G.tok=(G.tok||0)+1;G.busy=false;G.bs=0;G.nb=0;G.nf=0;G.mr=null;if(G.tour){tourNew();return}if(G.mode=='seven4')G.P=NAMES.map(([n,ag,tt])=>({n,ag,tt,ch:1000,h:[],f:false,x:false,put:0,act:false,sg:0,mb:0,last:'',nb:0,nf:0,bt:0,op:0}));G.pc=G.ac=1000;G.ph='idle';G.hand=[];G.ah=[];G.pot=0;G.rev=false;G.msg='새 게임입니다. 칩 1000개로 시작합니다.';deal()}
 function deal(){
  if(G.mode=='seven4')return deal4();
