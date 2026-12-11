@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>포커 게임</title>
-<meta name="claude:search" content="컴퓨터와 겨루는 포커 게임. 5카드 드로우(간단·클래식)와 한국식 세븐포커, 컴퓨터 3명과 함께하는 세븐포커 4인 테이블을 고를 수 있다. 쉬움부터 매우어려움까지 난이도가 있고 효과음과 단축키를 지원한다. 규칙, 족보 예시, 공개 카드 현황표가 있다. 비디오 포커, 홀덤과 비슷한 카드 게임. 번외 게임으로 카드 25장을 외웠다가 새 카드 3장과 조합하는 기억력 게임 메모리 포커도 있다.">
+<meta name="claude:search" content="컴퓨터와 겨루는 포커 게임. 5카드 드로우(간단·클래식)와 한국식 세븐포커, 컴퓨터 3명과 함께하는 세븐포커 4인 테이블을 고를 수 있다. 쉬움부터 매우어려움까지 난이도가 있고 효과음과 단축키를 지원한다. 규칙, 족보 예시, 공개 카드 현황표가 있다. 비디오 포커, 홀덤과 비슷한 카드 게임. 번외 게임으로 카드 16장을 외웠다가 새 카드 3장과 조합하는 기억력 게임 메모리 포커도 있다.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="apple-touch-icon" href="icon.jpg">
 <link rel="icon" type="image/jpeg" href="icon.jpg">
@@ -83,7 +83,7 @@ li{margin:4px 0}
 #mp .info{text-align:center;min-height:48px}
 #mp .cd{height:10px;background:rgba(0,0,0,.35);border-radius:6px;overflow:hidden;margin:6px 0 10px}
 #mp .cd i{display:block;height:100%;width:100%;background:var(--brass)}
-#mp .mgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;max-width:400px;margin:0 auto}
+#mp .mgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:330px;margin:0 auto}
 #mp .mgrid .c{width:auto;height:auto;aspect-ratio:5/7;font-size:clamp(14px,4.4vw,24px)}
 #mp .c.back.sel{background:repeating-linear-gradient(45deg,#8c2a22 0 6px,#a63329 6px 12px)}
 #mp .c.pk{cursor:pointer}
@@ -195,7 +195,7 @@ li{margin:4px 0}
  <div class="bar">
   <label for="m_lv">난이도</label>
   <select id="m_lv" onchange="MP.setLv(this.value)">
-   <option value="easy">쉬움 (20초)</option><option value="normal" selected>보통 (12초)</option><option value="hard">어려움 (8초)</option><option value="xhard">극한 (5초)</option>
+   <option value="easy">쉬움 (12초)</option><option value="normal" selected>보통 (8초)</option><option value="hard">어려움 (5초)</option><option value="xhard">극한 (3초)</option>
   </select>
   <span id="m_rd" class="muted"></span><span>총점 <b id="m_tot">0</b></span><span class="muted" id="m_bst"></span>
  </div>
@@ -210,18 +210,18 @@ li{margin:4px 0}
  <div class="res" id="m_res" hidden></div>
  <details class="card-box" style="margin-top:12px"><summary><b>메모리 포커 규칙 · 점수표</b></summary><h3 style="font-size:15px;margin:14px 0 6px">게임 방법</h3>
  <div class="card-box"><ol>
-  <li>5×5, 카드 25장이 정해진 시간 동안 보였다가 <b>가려집니다</b>.</li>
+  <li>4×4, 카드 16장이 정해진 시간 동안 보였다가 <b>가려집니다</b>.</li>
   <li>이어서 <b>새 카드 3장</b>이 공개됩니다.</li>
   <li>기억을 더듬어 가려진 카드 중 <b>2장</b>을 고릅니다. 새 카드 3장 + 고른 2장으로 5장 족보가 만들어집니다.</li>
-  <li>공개되면 내 조합과 <b>25장 중 만들 수 있었던 최고 조합</b>을 비교해 달성률을 보여 줍니다.</li>
+  <li>공개되면 내 조합과 <b>16장 중 만들 수 있었던 최고 조합</b>을 비교해 달성률을 보여 줍니다.</li>
   <li>5라운드 합계 점수로 등급이 정해집니다.</li>
  </ol></div>
  <h3 style="font-size:15px;margin:14px 0 6px">외우는 시간</h3>
  <div class="card-box"><ul>
-  <li><b>쉬움 20초</b> 카드당 약 0.8초. 위치까지 차분히 외울 수 있습니다.</li>
-  <li><b>보통 12초</b> 기본 설정. 전부는 못 외우므로 같은 숫자·같은 무늬가 몰린 곳을 골라 외우는 요령이 필요합니다.</li>
-  <li><b>어려움 8초</b> 눈에 띄는 페어와 무늬 덩어리 몇 곳만 기억할 수 있습니다.</li>
-  <li><b>극한 5초</b> 거의 직관 승부입니다.</li>
+  <li><b>쉬움 12초</b> 카드당 약 0.75초. 위치까지 차분히 외울 수 있습니다.</li>
+  <li><b>보통 8초</b> 기본 설정. 전부는 못 외우므로 같은 숫자·같은 무늬가 몰린 곳을 골라 외우는 요령이 필요합니다.</li>
+  <li><b>어려움 5초</b> 눈에 띄는 페어와 무늬 덩어리 몇 곳만 기억할 수 있습니다.</li>
+  <li><b>극한 3초</b> 거의 직관 승부입니다.</li>
  </ul>
  <p class="muted">새 카드가 무엇일지 모르므로, 한 가지 조합에 매달리기보다 “페어·같은 무늬·이어진 숫자” 여러 곳을 넓게 기억해 두세요.</p></div>
  <h3 style="font-size:15px;margin:14px 0 6px">점수표</h3>
@@ -700,14 +700,14 @@ note();render();
 const MP=(()=>{
 
 const BASE=[10,50,120,200,350,450,600,900,1500,3000],ROUNDS=5;
-const LV={easy:[20,'쉬움'],normal:[12,'보통'],hard:[8,'어려움'],xhard:[5,'극한']};
+const LV={easy:[12,'쉬움'],normal:[8,'보통'],hard:[5,'어려움'],xhard:[3,'극한']};
 let S={ph:'idle',lv:'normal',round:0,total:0,grid:[],nw:[],sel:[],left:0,hist:[],best:null,act:null,tm:null};
 
 const score=e=>BASE[e[0]]+e[1];
 function face(c,x){const red=c.s==1||c.s==2;return `<div class="c${red?' r':''}${x||''}"><span>${rk(c.r)}</span><span>${SU[c.s]}</span></div>`}
 function bestOf(){
  let b=null;
- for(let i=0;i<25;i++)for(let j=i+1;j<25;j++){const e=ev([...S.nw,S.grid[i],S.grid[j]]);if(!b||cmp(e,b.e)>0)b={i,j,e}}
+ for(let i=0;i<16;i++)for(let j=i+1;j<16;j++){const e=ev([...S.nw,S.grid[i],S.grid[j]]);if(!b||cmp(e,b.e)>0)b={i,j,e}}
  return b;
 }
 function getBest(){try{return JSON.parse(localStorage.getItem('mp-best')||'{}')}catch(e){return {}}}
@@ -715,7 +715,7 @@ function setBest(v){try{const b=getBest();if(!b[S.lv]||v>b[S.lv]){b[S.lv]=v;loca
 
 function setLv(v){S.lv=v;reset()}
 function reset(){clearInterval(S.tm);S={...S,ph:'idle',round:0,total:0,grid:[],nw:[],sel:[],hist:[],best:null};render()}
-function start(){S.round++;const d=deck();S.grid=d.slice(0,25);S.nw=d.slice(25,28);S.sel=[];S.best=null;S.ph='show';S.left=LV[S.lv][0];
+function start(){S.round++;const d=deck();S.grid=d.slice(0,16);S.nw=d.slice(16,19);S.sel=[];S.best=null;S.ph='show';S.left=LV[S.lv][0];
  clearInterval(S.tm);S.tm=setInterval(tick,100);render()}
 function tick(){S.left=Math.max(0,S.left-.1);const t=LV[S.lv][0];$('m_cdb').style.width=(S.left/t*100)+'%';if($('m_sec'))$('m_sec').textContent=Math.ceil(S.left);if(S.left<=0)blind()}
 function blind(){if(S.ph!='show')return;clearInterval(S.tm);S.ph='blind';render();setTimeout(()=>{if(S.ph=='blind'){S.ph='pick';render()}},700)}
@@ -738,7 +738,7 @@ function render(){
  $('m_cdw').hidden=s.ph!='show';
  const faceUp=s.ph=='show'||s.ph=='result';
  let g='';
- for(let i=0;i<25;i++){
+ for(let i=0;i<16;i++){
   const c=s.grid[i];
   if(!c){g+='<div class="c back"></div>';continue}
   if(faceUp){
@@ -754,7 +754,7 @@ function render(){
  $('m_nw').innerHTML=(s.ph=='pick'||s.ph=='result')?`<span class="lb">새 카드</span>`+s.nw.map(c=>face(c,' s')).join(''):'';
  let info='',msg='',acts='';s.act=null;
  const btn=(l,f,dis,cls)=>{s.act=dis?null:f;return `<button class="btn ${cls||''}" ${dis?'disabled':''} onclick="MP.act()">${l}<kbd>Space</kbd></button>`};
- if(s.ph=='idle'){info='카드 25장을 외웠다가, 새 카드 3장과 조합할 2장을 기억으로 고르세요.';msg=`난이도 ${L[1]}: ${L[0]}초 동안 보여 줍니다. 총 ${ROUNDS}라운드.`;acts=btn('게임 시작',start)}
+ if(s.ph=='idle'){info='카드 16장을 외웠다가, 새 카드 3장과 조합할 2장을 기억으로 고르세요.';msg=`난이도 ${L[1]}: ${L[0]}초 동안 보여 줍니다. 총 ${ROUNDS}라운드.`;acts=btn('게임 시작',start)}
  else if(s.ph=='show'){info=`👀 외우세요! <b id="m_sec">${Math.ceil(s.left)}</b>초`;msg='같은 숫자와 같은 무늬가 몰린 곳을 눈여겨보세요.';acts=btn('다 외웠어요 (바로 가리기)',blind,false,'sub')}
  else if(s.ph=='blind'){info='🙈 카드를 가립니다…'}
  else if(s.ph=='pick'){info='새 카드 3장이 나왔습니다. 가려진 카드 <b>2장</b>을 고르세요.';msg=`선택 ${s.sel.length}/2`;acts=btn('이 조합으로 확인',confirmPick,s.sel.length!=2)}
